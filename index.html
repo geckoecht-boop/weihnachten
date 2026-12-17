@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Weihnachts-Challenge 2026</title>
+  <!-- Optionale Google Fonts mit sauberem System-Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASIS-STYLING
+       ========================================================================== */
+    :root {
+      --bg-deep: #0d261e;
+      --bg-forest: #13382b;
+      --card-bg: rgba(16, 48, 37, 0.90);
+      --card-border: rgba(224, 184, 97, 0.34);
+      --gold: #e0b861;
+      --gold-light: #f3d88e;
+      --gold-dim: rgba(224, 184, 97, 0.25);
+      --berry: #a62639;
+      --berry-hover: #be2e43;
+      --berry-dark: #7d1b29;
+      --cream: #fdf8ef;
+      --cream-muted: rgba(253, 248, 239, 0.76);
+      --success: #3fa36c;
+      --success-bg: rgba(63, 163, 108, 0.20);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 50% 0%, #1c4e3d 0%, var(--bg-forest) 45%, var(--bg-deep) 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Performanter Canvas-Schneefall im Hintergrund */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Konfetti-Container für das Finale */
+    #confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    /* App-Container: Mobile-first, auf Desktop als edler Rahmen zentriert */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 580px) {
+      .app-shell {
+        min-height: calc(100vh - 40px);
+        margin: 20px auto;
+        padding: 26px 24px 34px;
+        border: 1px solid var(--card-border);
+        border-radius: 28px;
+        background: rgba(13, 38, 30, 0.58);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    /* Typografie */
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      color: var(--cream);
+      letter-spacing: 0.01em;
+    }
+
+    .gold-text {
+      color: var(--gold-light);
+    }
+
+    /* Ansichten (Views) mit geschmeidigen Übergängen */
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: viewEnter 0.35s ease forwards;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Karten-Design */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Header */
+    .hero-header {
+      text-align: center;
+      padding: 4px 4px 2px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-size: 1.9rem;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .hero-subtitle {
+      font-size: 0.92rem;
+      color: var(--cream-muted);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       BILD-CONTAINER MIT CSS-FRAMING & STILVOLLEM FALLBACK
+       ========================================================================== */
+    .media-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #174434 0%, #0b2019 100%);
+      border: 1.5px solid var(--card-border);
+    }
+    .media-frame.ratio-group {
+      aspect-ratio: 3 / 2;
+      border-color: var(--gold);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(224, 184, 97, 0.16);
+    }
+    .media-frame.ratio-team {
+      aspect-ratio: 4 / 3;
+    }
+    .media-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+    }
+
+    /* Fallback, falls die Bilddatei im Vorschau-Kontext nicht vorhanden ist */
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      gap: 6px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(224, 184, 97, 0.18), transparent 60%),
+        linear-gradient(145deg, #1a4b3a 0%, #0d261e 100%);
+      color: var(--cream);
+    }
+    .media-fallback-icon {
+      font-size: 1.85rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+    }
+    .media-fallback-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+    .media-fallback-file {
+      font-size: 0.7rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--cream-muted);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--gold-dim);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       BUTTONS (große Touch-Ziele ab 48px)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #bd2e42 0%, var(--berry) 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 225, 220, 0.22);
+      box-shadow: 0 6px 18px rgba(166, 38, 57, 0.45);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #cc354a 0%, var(--berry-hover) 100%);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f3d88e 0%, var(--gold) 100%);
+      color: #102a20;
+      box-shadow: 0 8px 22px rgba(224, 184, 97, 0.32);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(180deg, #f7e1a3 0%, #e7c270 100%);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
+      border: 1px solid var(--card-border);
+      min-height: 48px;
+      font-size: 0.9rem;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-back {
+      width: auto;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      align-self: flex-start;
+    }
+
+    .btn-link-subtle {
+      background: transparent;
+      border: none;
+      color: rgba(253, 248, 239, 0.62);
+      font-size: 0.78rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 8px;
+      min-height: 36px;
+    }
+    .btn-link-subtle:hover {
+      color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       TEAM-GRID (2x2 auf Handy, 1-spaltig unter 360px)
+       ========================================================================== */
+    .section-title {
+      font-size: 1.28rem;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 359px) {
+      .teams-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .team-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-card);
+      width: 100%;
+    }
+    .team-card:hover, .team-card:active {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48), 0 0 0 1px var(--gold);
+    }
+    .team-card-name {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.25;
+      min-height: 2.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Status-Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge-ready {
+      background: rgba(224, 184, 97, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(224, 184, 97, 0.42);
+    }
+    .badge-progress {
+      background: rgba(166, 38, 57, 0.28);
+      color: #ffd1d7;
+      border: 1px solid rgba(166, 38, 57, 0.6);
+    }
+    .badge-done {
+      background: var(--success-bg);
+      color: #a9f2c8;
+      border: 1px solid rgba(63, 163, 108, 0.55);
+    }
+
+    /* ==========================================================================
+       STATUSLEISTE, HERZEN, FORTSCHRITTSBALKEN & SCHLOSS-ZIFFERN
+       ========================================================================== */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 28, 22, 0.72);
+      border: 1px solid var(--card-border);
+    }
+    .hearts-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 1.15rem;
+    }
+    .heart-icon {
+      display: inline-block;
+      transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+    }
+    .heart-icon.lost {
+      opacity: 0.28;
+      filter: grayscale(1);
+      text-decoration: line-through;
+      transform: scale(0.88);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      transition: width 0.35s ease;
+    }
+
+    /* Kleine Schloss-Ziffern-Anzeige für CODE_MODE === "per_riddle" */
+    .code-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 28, 22, 0.6);
+      border: 1px dashed var(--card-border);
+    }
+    .code-chip {
+      width: 38px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream-muted);
+    }
+    .code-chip.unlocked {
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #0f2b21;
+      border-color: var(--gold-light);
+      box-shadow: 0 4px 12px rgba(224, 184, 97, 0.35);
+    }
+
+    /* ==========================================================================
+       EINGABE, TIPP & FEEDBACK
+       ========================================================================== */
+    .text-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--card-border);
+      background: rgba(9, 28, 22, 0.85);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .text-input::placeholder {
+      color: rgba(253, 248, 239, 0.44);
+    }
+    .text-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(224, 184, 97, 0.2);
+    }
+
+    .hint-box {
+      background: rgba(224, 184, 97, 0.08);
+      border: 1px solid rgba(224, 184, 97, 0.28);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .hint-toggle {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .hint-content {
+      display: none;
+      padding: 10px 14px 12px;
+      font-size: 0.88rem;
+      color: var(--cream-muted);
+      border-top: 1px solid rgba(224, 184, 97, 0.16);
+    }
+    .hint-box.open .hint-content {
+      display: block;
+    }
+
+    .feedback-msg {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .feedback-msg.error {
+      display: block;
+      background: rgba(166, 38, 57, 0.26);
+      border: 1px solid rgba(196, 56, 76, 0.65);
+      color: #ffd9de;
+    }
+    .feedback-msg.success {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid rgba(63, 163, 108, 0.6);
+      color: #bdf7d6;
+    }
+
+    .shake {
+      animation: shakeAnim 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shakeAnim {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-7px); }
+      40%, 60% { transform: translateX(7px); }
+    }
+
+    /* ==========================================================================
+       FINALE: ZAHLENSCHLOSS-DISPLAY
+       ========================================================================== */
+    .lock-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 0%, rgba(224, 184, 97, 0.22), rgba(9, 28, 22, 0.88));
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 32px rgba(224, 184, 97, 0.22);
+      text-align: center;
+      gap: 12px;
+    }
+    .code-digits {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .code-digit-box {
+      width: 58px;
+      height: 74px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #f6dfa0 0%, #c99d42 100%);
+      color: #0d261e;
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.72);
+    }
+
+    /* ==========================================================================
+       GRINCH OVERLAY (Game Over)
+       ========================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(6, 18, 14, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.active {
+      display: flex;
+      animation: viewEnter 0.28s ease forwards;
+    }
+    .grinch-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #1a381d 0%, #0d2113 100%);
+      border: 2px solid #72b843;
+      border-radius: var(--radius-xl);
+      padding: 26px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 30px rgba(114, 184, 67, 0.22);
+    }
+
+    /* Konfetti-Animation */
+    .confetti-piece {
+      position: absolute;
+      top: -18px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.95;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      to {
+        transform: translateY(106vh) rotate(720deg);
+        opacity: 0.25;
+      }
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      color: rgba(253, 248, 239, 0.56);
+    }
+  </style>
+</head>
+<body>
+  <!-- Hintergrund-Schneefall -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <!-- Konfetti-Container -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- ================================================================
+         ANSICHT 1: ÜBERSICHT ("Wer seid ihr?")
+         ================================================================ -->
+    <section id="view-overview" class="view active" aria-label="Team-Übersicht">
+      <header class="hero-header">
+        <div class="hero-eyebrow">✦ Frohe Weihnachten ✦</div>
+        <h1 class="hero-title" id="event-title">Weihnachts-Challenge 2026</h1>
+        <p class="hero-subtitle" id="event-subtitle"></p>
+      </header>
+
+      <!-- Gruppenbild -->
+      <div id="group-photo-slot"></div>
+
+      <h2 class="section-title">Wer seid ihr?</h2>
+      <div id="teams-grid" class="teams-grid"></div>
+
+      <footer class="app-footer">
+        <div>Test-Antwort für alle Platzhalter-Rätsel: <strong style="color: var(--gold-light);" id="demo-answer-label">demo</strong></div>
+        <button type="button" class="btn-link-subtle" id="btn-reset-all">
+          Fortschritt zurücksetzen
+        </button>
+      </footer>
+    </section>
+
+    <!-- ================================================================
+         ANSICHT 2: TEAM-STARTSEITE
+         ================================================================ -->
+    <section id="view-intro" class="view" aria-label="Team-Startseite">
+      <button type="button" class="btn btn-ghost btn-back" id="btn-intro-back">
+        ← Zurück zur Übersicht
+      </button>
+
+      <div class="card" style="display: flex; flex-direction: column; gap: 14px; text-align: center;">
+        <div id="intro-photo-slot"></div>
+
+        <div>
+          <div class="hero-eyebrow" id="intro-eyebrow">Team</div>
+          <h2 id="intro-team-name" style="font-size: 1.6rem;">Teamname</h2>
+          <p style="font-size: 0.92rem; color: var(--cream-muted); margin-top: 6px;">
+            Haltet euer Bild bereit! <span id="intro-mode-text"></span>
+          </p>
+        </div>
+
+        <div class="status-bar">
+          <div style="text-align: left;">
+            <div style="font-size: 0.72rem; color: var(--cream-muted); margin-bottom: 2px;">Eure Leben</div>
+            <div id="intro-hearts" class="hearts-row"></div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.72rem; color: var(--cream-muted); margin-bottom: 2px;">Fortschritt</div>
+            <div id="intro-progress-text" style="font-size: 0.92rem; font-weight: 700; color: var(--gold-light);">0 / 5</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-gold" id="btn-intro-start">
+          Rätsel starten
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ANSICHT 3: RÄTSEL-ANSICHT
+         ================================================================ -->
+    <section id="view-riddle" class="view" aria-label="Aktives Rätsel">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <button type="button" class="btn btn-ghost btn-back" id="btn-riddle-back">
+          ← Übersicht
+        </button>
+        <div id="riddle-team-label" style="font-family: var(--font-serif); font-weight: 700; font-size: 0.95rem; color: var(--gold-light); text-align: right;"></div>
+      </div>
+
+      <!-- Fortschritt & Herzen -->
+      <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span id="riddle-counter" style="font-size: 0.84rem; font-weight: 600; color: var(--gold-light);">Rätsel 1 von 5</span>
+          <div id="riddle-hearts" class="hearts-row" aria-label="Verbleibende Leben"></div>
+        </div>
+        <div class="progress-track">
+          <div id="riddle-progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Optionale Ziffern-Leiste im Modus "per_riddle" -->
+      <div id="riddle-code-strip" class="code-strip" style="display: none;" aria-label="Enthüllte Schloss-Ziffern"></div>
+
+      <!-- Rätselkarte -->
+      <div class="card" id="riddle-card" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="hero-eyebrow" id="riddle-eyebrow">Frage 1</div>
+        <h2 id="riddle-question" style="font-size: 1.24rem; line-height: 1.38;"></h2>
+
+        <!-- Klappbarer Tipp -->
+        <div class="hint-box" id="hint-box">
+          <button type="button" class="hint-toggle" id="btn-hint-toggle" aria-expanded="false">
+            <span>💡 Kleinen Tipp anzeigen</span>
+            <span id="hint-chevron">▾</span>
+          </button>
+          <div class="hint-content" id="hint-text"></div>
+        </div>
+
+        <!-- Feedback -->
+        <div id="riddle-feedback" class="feedback-msg" role="alert"></div>
+
+        <!-- Eingabe -->
+        <div id="answer-area" style="display: flex; flex-direction: column; gap: 10px;">
+          <input
+            type="text"
+            id="riddle-input"
+            class="text-input"
+            placeholder="Eure Antwort eingeben..."
+            autocomplete="off"
+          />
+          <button type="button" class="btn btn-primary" id="btn-check-answer">
+            Antwort prüfen
+          </button>
+        </div>
+
+        <!-- Weiter-Button -->
+        <button type="button" class="btn btn-gold" id="btn-next-riddle" style="display: none;">
+          Weiter zum nächsten Rätsel →
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ANSICHT 4: SIEGES- & ZAHLENCODE-ANSICHT
+         ================================================================ -->
+    <section id="view-finale" class="view" aria-label="Zahlenschloss geknackt">
+      <header class="hero-header">
+        <div class="hero-eyebrow">🎉 Geschafft! 🎉</div>
+        <h2 class="hero-title" style="font-size: 1.75rem;">Geschafft! Ihr habt den <span class="gold-text">Grinch ausgetrickst!</span></h2>
+        <p class="hero-subtitle" id="finale-team-text"></p>
+      </header>
+
+      <div id="finale-photo-slot"></div>
+
+      <div class="lock-showcase">
+        <div style="font-size: 0.9rem; font-weight: 600; color: var(--gold-light);">
+          🔓 Euer Zahlenschloss-Code
+        </div>
+        <div id="finale-code-digits" class="code-digits"></div>
+        <p style="font-size: 0.92rem; color: var(--cream-muted);">
+          Jetzt schnell ans Schloss, Code einstellen und euer Weihnachtsgeschenk auspacken! 🎁
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" class="btn btn-gold" id="btn-finale-overview">
+          Zur Übersicht
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-finale-replay">
+          Rätsel nochmal spielen
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       GRINCH OVERLAY (Game Over bei 0 Herzen)
+       ================================================================ -->
+  <div id="grinch-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="grinch-title">
+    <div class="grinch-card">
+      <!-- Eigene kleine SVG-Weihnachtsdieb-Silhouette (kein fremdes Bild) -->
+      <svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="54" r="36" fill="#2c5e2e" stroke="#8fd158" stroke-width="3" />
+        <!-- Nikolausmütze -->
+        <path d="M20 34 Q46 -4 80 26 L70 36 Q46 20 26 38 Z" fill="#a62639" />
+        <rect x="18" y="31" width="54" height="10" rx="5" fill="#fdf8ef" />
+        <circle cx="82" cy="28" r="8" fill="#fdf8ef" />
+        <!-- Schelmische Augen -->
+        <path d="M30 50 L44 56" stroke="#0d2113" stroke-width="4" stroke-linecap="round" />
+        <path d="M70 50 L56 56" stroke="#0d2113" stroke-width="4" stroke-linecap="round" />
+        <circle cx="38" cy="58" r="4.5" fill="#f3d88e" />
+        <circle cx="62" cy="58" r="4.5" fill="#f3d88e" />
+        <circle cx="39" cy="58" r="2" fill="#0d2113" />
+        <circle cx="61" cy="58" r="2" fill="#0d2113" />
+        <!-- Freches Grinsen -->
+        <path d="M32 68 Q50 84 68 68" fill="none" stroke="#0d2113" stroke-width="4" stroke-linecap="round" />
+      </svg>
+
+      <h2 id="grinch-title" style="color: #a6e36d; font-size: 1.5rem; line-height: 1.25;">
+        Oh nein! Der Grinch hat euer Geschenk geklaut! 😈🎁
+      </h2>
+      <p style="font-size: 0.92rem; color: var(--cream-muted);">
+        Alle Herzen sind aufgebraucht und der Grinch ist mit eurer Box abgehauen. Keine Sorge – holt tief Luft, schaut nochmal genau auf euer Bild und schnappt es euch zurück!
+      </p>
+      <button type="button" class="btn btn-primary" id="btn-grinch-retry" style="margin-top: 6px;">
+        Nochmal versuchen!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       ZENTRALES CONFIG-OBJEKT (Hier später echte Rätsel, Tipps & Codes eintragen)
+       ========================================================================== */
+    const CONFIG = {
+      EVENT_TITLE: "Weihnachts-Challenge 2026",
+      SUBTITLE: "Wählt euer Team aus, löst die Rätsel zu eurem Bild und knackt das Schloss eurer Geschenkbox!",
+
+      // "end"        = Zahlencode gibt es gesammelt am Ende
+      // "per_riddle" = pro gelöstem Rätsel wird eine Ziffer des Codes enthüllt
+      CODE_MODE: "end",
+
+      // Anzahl Herzen bevor der Grinch das Geschenk klaut
+      MAX_LIVES: 3,
+
+      // Test-Antwort, die bei jedem Rätsel funktioniert
+      DEMO_ANSWER: "demo",
+
+      // Wenn die Bilder in einem Unterordner images/ liegen, einfach auf "./images/" ändern
+      IMAGES_BASE_PATH: "./",
+
+      GROUP_PHOTO: {
+        src: "33180.jpg",
+        alt: "Gruppenbild zu Weihnachten",
+        objectPosition: "center 35%",
+        scale: 1.18 // schneidet den unscharfen dunklen Balken am unteren Bildrand sauber weg
+      },
+
+      TEAMS: [
+        {
+          id: 1,
+          slug: "antonia-diana",
+          name: "Antonia & Diana",
+          initials: "A & D",
+          photo: "33187.jpg",
+          objectPosition: "center 50%",
+          scale: 1.06,
+          photoNote: "Hat im Original oben & unten schwarze Ränder – CSS schneidet sie automatisch zu",
+          lockCode: "1234",
+          accent: "#b23a48",
+          riddles: [
+            { question: "Rätsel 1 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 1: Schaut genau hin (Test: demo).", answer: "demo", digit: "1" },
+            { question: "Rätsel 2 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 2: Schaut genau hin (Test: demo).", answer: "demo", digit: "2" },
+            { question: "Rätsel 3 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 3: Schaut genau hin (Test: demo).", answer: "demo", digit: "3" },
+            { question: "Rätsel 4 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 4: Schaut genau hin (Test: demo).", answer: "demo", digit: "4" },
+            { question: "Rätsel 5 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 5: Fast geschafft! (Test: demo).", answer: "demo", digit: null }
+          ]
+        },
+        {
+          id: 2,
+          slug: "vero-sven",
+          name: "Vero & Sven",
+          initials: "V & S",
+          photo: "33184.jpg",
+          objectPosition: "center 72%",
+          scale: 1.0,
+          lockCode: "5678",
+          accent: "#2d6a4f",
+          riddles: [
+            { question: "Rätsel 1 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 1: Schaut genau hin (Test: demo).", answer: "demo", digit: "5" },
+            { question: "Rätsel 2 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 2: Schaut genau hin (Test: demo).", answer: "demo", digit: "6" },
+            { question: "Rätsel 3 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 3: Schaut genau hin (Test: demo).", answer: "demo", digit: "7" },
+            { question: "Rätsel 4 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 4: Schaut genau hin (Test: demo).", answer: "demo", digit: "8" },
+            { question: "Rätsel 5 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 5: Fast geschafft! (Test: demo).", answer: "demo", digit: null }
+          ]
+        },
+        {
+          id: 3,
+          slug: "didi-natalie",
+          name: "Didi & Natalie",
+          initials: "D & N",
+          photo: "33182.png",
+          objectPosition: "center 24%",
+          scale: 1.04,
+          lockCode: "4321",
+          accent: "#9c6644",
+          riddles: [
+            { question: "Rätsel 1 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 1: Schaut genau hin (Test: demo).", answer: "demo", digit: "4" },
+            { question: "Rätsel 2 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 2: Schaut genau hin (Test: demo).", answer: "demo", digit: "3" },
+            { question: "Rätsel 3 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 3: Schaut genau hin (Test: demo).", answer: "demo", digit: "2" },
+            { question: "Rätsel 4 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 4: Schaut genau hin (Test: demo).", answer: "demo", digit: "1" },
+            { question: "Rätsel 5 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 5: Fast geschafft! (Test: demo).", answer: "demo", digit: null }
+          ]
+        },
+        {
+          id: 4,
+          slug: "laura-yannick-lu",
+          name: "Laura & Yannick + Lu",
+          initials: "L & Y + Lu",
+          photo: "33181.png",
+          objectPosition: "center 46%",
+          scale: 1.1,
+          photoNote: "Hat im Original oben & unten schwarze Ränder – CSS schneidet sie automatisch zu",
+          lockCode: "8765",
+          accent: "#3d5a80",
+          riddles: [
+            { question: "Rätsel 1 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 1: Schaut genau hin (Test: demo).", answer: "demo", digit: "8" },
+            { question: "Rätsel 2 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 2: Schaut genau hin (Test: demo).", answer: "demo", digit: "7" },
+            { question: "Rätsel 3 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 3: Schaut genau hin (Test: demo).", answer: "demo", digit: "6" },
+            { question: "Rätsel 4 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 4: Schaut genau hin (Test: demo).", answer: "demo", digit: "5" },
+            { question: "Rätsel 5 (Platzhalter) – Hier kommt später eine Frage zu eurem Bild hin. Zum Testen 'demo' eingeben.", hint: "Tipp 5: Fast geschafft! (Test: demo).", answer: "demo", digit: null }
+          ]
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       PERSISTENZ (localStorage) & HELFER
+       ========================================================================== */
+    const STORAGE_KEY = "weihnachts_challenge_2026_v2";
+    let currentTeamId = null;
+
+    function getDefaultTeamState() {
+      return {
+        currentIndex: 0,
+        solvedCount: 0,
+        lives: CONFIG.MAX_LIVES,
+        completed: false
+      };
+    }
+
+    function loadAllState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllState(all) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      } catch (e) {
+        // Ignorieren, falls Speicher blockiert ist
+      }
+    }
+
+    function getTeamState(teamId) {
+      const all = loadAllState();
+      return { ...getDefaultTeamState(), ...(all[teamId] || {}) };
+    }
+
+    function updateTeamState(teamId, patch) {
+      const all = loadAllState();
+      all[teamId] = { ...getTeamState(teamId), ...patch };
+      saveAllState(all);
+      return all[teamId];
+    }
+
+    function resetTeamState(teamId) {
+      const all = loadAllState();
+      all[teamId] = getDefaultTeamState();
+      saveAllState(all);
+      return all[teamId];
+    }
+
+    function resetAllStates() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function getTeamByIdOrSlug(param) {
+      if (!param) return null;
+      const str = String(param).trim().toLowerCase();
+      return CONFIG.TEAMS.find(t => String(t.id) === str || t.slug.toLowerCase() === str) || null;
+    }
+
+    function getTeamById(id) {
+      return CONFIG.TEAMS.find(t => t.id === Number(id)) || null;
+    }
+
+    function normalizeText(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    /* ==========================================================================
+       BILD-KOMPONENTE MIT CSS-FRAMING & SAUBEREM FALLBACK
+       ========================================================================== */
+    function createMediaFrame({ filename, alt, objectPosition, scale, ratioClass, fallbackTitle, fallbackIcon, accent }) {
+      const wrapper = document.createElement("div");
+      wrapper.className = `media-frame ${ratioClass}`;
+      if (accent) {
+        wrapper.style.borderColor = accent;
+      }
+
+      const img = document.createElement("img");
+      img.src = CONFIG.IMAGES_BASE_PATH + filename;
+      img.alt = alt;
+      img.loading = "lazy";
+      img.style.objectFit = "cover";
+      img.style.objectPosition = objectPosition || "center center";
+      img.style.transform = `scale(${scale || 1})`;
+
+      img.onerror = () => {
+        img.remove();
+        const fb = document.createElement("div");
+        fb.className = "media-fallback";
+        fb.innerHTML = `
+          <div class="media-fallback-icon">${fallbackIcon || "🎄"}</div>
+          <div class="media-fallback-title">${fallbackTitle}</div>
+          <div class="media-fallback-file">${filename}</div>
+        `;
+        wrapper.appendChild(fb);
+      };
+
+      wrapper.appendChild(img);
+      return wrapper;
+    }
+
+    function renderHearts(container, lives) {
+      let html = "";
+      for (let i = 0; i < CONFIG.MAX_LIVES; i++) {
+        html += `<span class="heart-icon${i < lives ? "" : " lost"}" aria-hidden="true">❤️</span>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function showView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const el = document.getElementById(viewId);
+      if (el) el.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==========================================================================
+       ANSICHT 1: ÜBERSICHT
+       ========================================================================== */
+    function renderOverview() {
+      document.getElementById("event-title").textContent = CONFIG.EVENT_TITLE;
+      document.getElementById("event-subtitle").textContent = CONFIG.SUBTITLE;
+      document.getElementById("demo-answer-label").textContent = CONFIG.DEMO_ANSWER;
+
+      const groupSlot = document.getElementById("group-photo-slot");
+      groupSlot.innerHTML = "";
+      groupSlot.appendChild(createMediaFrame({
+        filename: CONFIG.GROUP_PHOTO.src,
+        alt: CONFIG.GROUP_PHOTO.alt,
+        objectPosition: CONFIG.GROUP_PHOTO.objectPosition,
+        scale: CONFIG.GROUP_PHOTO.scale,
+        ratioClass: "ratio-group",
+        fallbackTitle: "Gruppenbild",
+        fallbackIcon: "🎄"
+      }));
+
+      const grid = document.getElementById("teams-grid");
+      grid.innerHTML = "";
+
+      CONFIG.TEAMS.forEach(team => {
+        const state = getTeamState(team.id);
+        const total = team.riddles.length;
+
+        let badgeCls = "badge-ready";
+        let badgeLabel = "Bereit";
+        if (state.completed) {
+          badgeCls = "badge-done";
+          badgeLabel = "🎁 Geknackt!";
+        } else if (state.solvedCount > 0) {
+          badgeCls = "badge-progress";
+          badgeLabel = `${state.solvedCount}/${total} gelöst`;
+        }
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "team-card";
+        card.appendChild(createMediaFrame({
+          filename: team.photo,
+          alt: team.name,
+          objectPosition: team.objectPosition,
+          scale: team.scale,
+          ratioClass: "ratio-team",
+          fallbackTitle: team.initials,
+          fallbackIcon: "🎁",
+          accent: team.accent
+        }));
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "team-card-name";
+        nameEl.textContent = team.name;
+        card.appendChild(nameEl);
+
+        const badge = document.createElement("span");
+        badge.className = `badge ${badgeCls}`;
+        badge.textContent = badgeLabel;
+        card.appendChild(badge);
+
+        card.addEventListener("click", () => openTeam(team.id));
+        grid.appendChild(card);
+      });
+
+      showView("view-overview");
+    }
+
+    /* ==========================================================================
+       ANSICHT 2: TEAM-STARTSEITE
+       ========================================================================== */
+    function openTeam(teamId) {
+      const team = getTeamById(teamId);
+      if (!team) return renderOverview();
+
+      currentTeamId = team.id;
+      const state = getTeamState(team.id);
+
+      const photoSlot = document.getElementById("intro-photo-slot");
+      photoSlot.innerHTML = "";
+      photoSlot.appendChild(createMediaFrame({
+        filename: team.photo,
+        alt: team.name,
+        objectPosition: team.objectPosition,
+        scale: team.scale,
+        ratioClass: "ratio-team",
+        fallbackTitle: team.initials,
+        fallbackIcon: "🎁",
+        accent: team.accent
+      }));
+
+      document.getElementById("intro-eyebrow").textContent = `Team ${team.id}`;
+      document.getElementById("intro-team-name").textContent = team.name;
+      document.getElementById("intro-mode-text").textContent =
+        CONFIG.CODE_MODE === "per_riddle"
+          ? "Für jedes gelöste Rätsel erhaltet ihr eine Ziffer eures Schlosses."
+          : "Am Ende erhaltet ihr den kompletten Zahlencode für eure Geschenkbox.";
+
+      renderHearts(document.getElementById("intro-hearts"), state.lives);
+      document.getElementById("intro-progress-text").textContent =
+        `${state.solvedCount} / ${team.riddles.length} gelöst`;
+
+      const startBtn = document.getElementById("btn-intro-start");
+      if (state.completed) {
+        startBtn.textContent = "Zum Zahlencode 🔓";
+      } else if (state.solvedCount > 0) {
+        startBtn.textContent = "Weiter rätseln →";
+      } else {
+        startBtn.textContent = "Rätsel starten →";
+      }
+
+      showView("view-intro");
+    }
+
+    /* ==========================================================================
+       ANSICHT 3: RÄTSEL-ANSICHT
+       ========================================================================== */
+    function renderCodeStrip(team, state) {
+      const strip = document.getElementById("riddle-code-strip");
+      if (CONFIG.CODE_MODE !== "per_riddle") {
+        strip.style.display = "none";
+        return;
+      }
+
+      strip.style.display = "flex";
+      strip.innerHTML = "";
+      team.riddles.forEach((r, idx) => {
+        if (r.digit === null || r.digit === undefined) return;
+        const unlocked = idx < state.solvedCount;
+        const chip = document.createElement("div");
+        chip.className = `code-chip${unlocked ? " unlocked" : ""}`;
+        chip.textContent = unlocked ? r.digit : "🔒";
+        strip.appendChild(chip);
+      });
+    }
+
+    function renderRiddleView() {
+      const team = getTeamById(currentTeamId);
+      if (!team) return renderOverview();
+
+      const state = getTeamState(team.id);
+      if (state.completed) return renderFinale();
+      if (state.lives <= 0) {
+        document.getElementById("grinch-overlay").classList.add("active");
+        return;
+      }
+
+      const idx = Math.min(state.currentIndex, team.riddles.length - 1);
+      const total = team.riddles.length;
+      const riddle = team.riddles[idx];
+
+      document.getElementById("riddle-team-label").textContent = team.name;
+      document.getElementById("riddle-counter").textContent = `Rätsel ${idx + 1} von ${total}`;
+      document.getElementById("riddle-eyebrow").textContent = `Frage ${idx + 1}`;
+      document.getElementById("riddle-question").textContent = riddle.question;
+      document.getElementById("riddle-progress-fill").style.width = `${Math.round((state.solvedCount / total) * 100)}%`;
+
+      renderHearts(document.getElementById("riddle-hearts"), state.lives);
+      renderCodeStrip(team, state);
+
+      // Tipp-Box zurücksetzen
+      const hintBox = document.getElementById("hint-box");
+      hintBox.classList.remove("open");
+      document.getElementById("hint-chevron").textContent = "▾";
+      document.getElementById("btn-hint-toggle").setAttribute("aria-expanded", "false");
+      if (riddle.hint) {
+        hintBox.style.display = "block";
+        document.getElementById("hint-text").textContent = riddle.hint;
+      } else {
+        hintBox.style.display = "none";
+      }
+
+      const feedback = document.getElementById("riddle-feedback");
+      feedback.className = "feedback-msg";
+      feedback.textContent = "";
+
+      const input = document.getElementById("riddle-input");
+      input.value = "";
+      document.getElementById("answer-area").style.display = "flex";
+      document.getElementById("btn-next-riddle").style.display = "none";
+
+      showView("view-riddle");
+      setTimeout(() => input.focus({ preventScroll: true }), 180);
+    }
+
+    function checkCurrentAnswer() {
+      const team = getTeamById(currentTeamId);
+      if (!team) return;
+
+      const state = getTeamState(team.id);
+      const idx = Math.min(state.currentIndex, team.riddles.length - 1);
+      const riddle = team.riddles[idx];
+      const input = document.getElementById("riddle-input");
+      const userAnswer = normalizeText(input.value);
+      const feedback = document.getElementById("riddle-feedback");
+      const card = document.getElementById("riddle-card");
+
+      if (!userAnswer) {
+        feedback.className = "feedback-msg error";
+        feedback.textContent = "Bitte gebt zuerst eine Antwort ein.";
+        return;
+      }
+
+      const validAnswer = normalizeText(riddle.answer);
+      const demoAnswer = normalizeText(CONFIG.DEMO_ANSWER);
+      const isCorrect = userAnswer === validAnswer || (demoAnswer && userAnswer === demoAnswer);
+
+      if (isCorrect) {
+        const newSolved = Math.max(state.solvedCount, idx + 1);
+        const isLast = idx >= team.riddles.length - 1;
+        const updated = updateTeamState(team.id, {
+          solvedCount: newSolved,
+          completed: isLast
+        });
+
+        document.getElementById("riddle-progress-fill").style.width = `${Math.round((newSolved / team.riddles.length) * 100)}%`;
+        renderCodeStrip(team, updated);
+
+        let successText = isLast
+          ? "🎉 Fantastisch! Alle Rätsel gelöst!"
+          : "✨ Richtig! Weiter so!";
+        if (CONFIG.CODE_MODE === "per_riddle" && riddle.digit !== null && riddle.digit !== undefined) {
+          successText += ` Enthüllte Schloss-Ziffer: ${riddle.digit}`;
+        }
+
+        feedback.className = "feedback-msg success";
+        feedback.textContent = successText;
+
+        document.getElementById("answer-area").style.display = "none";
+        const nextBtn = document.getElementById("btn-next-riddle");
+        nextBtn.textContent = isLast ? "Zahlencode anzeigen 🔓" : "Weiter zum nächsten Rätsel →";
+        nextBtn.style.display = "inline-flex";
+      } else {
+        const newLives = Math.max(0, state.lives - 1);
+        updateTeamState(team.id, { lives: newLives });
+        renderHearts(document.getElementById("riddle-hearts"), newLives);
+
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+
+        feedback.className = "feedback-msg error";
+        feedback.textContent = newLives > 0
+          ? "Leider falsch – der Grinch rückt ein Stück näher! Versucht es noch einmal."
+          : "Oh nein! Das war euer letztes Herz!";
+
+        if (newLives <= 0) {
+          setTimeout(() => {
+            document.getElementById("grinch-overlay").classList.add("active");
+          }, 500);
+        }
+      }
+    }
+
+    function goNextRiddle() {
+      const team = getTeamById(currentTeamId);
+      if (!team) return;
+
+      const state = getTeamState(team.id);
+      if (state.completed) {
+        renderFinale();
+      } else {
+        updateTeamState(team.id, { currentIndex: state.currentIndex + 1 });
+        renderRiddleView();
+      }
+    }
+
+    /* ==========================================================================
+       ANSICHT 4: FINALE & KONFETTI
+       ========================================================================== */
+    function renderFinale() {
+      const team = getTeamById(currentTeamId);
+      if (!team) return renderOverview();
+
+      document.getElementById("finale-team-text").textContent =
+        `${team.name}, ihr habt alle ${team.riddles.length} Rätsel gelöst!`;
+
+      const photoSlot = document.getElementById("finale-photo-slot");
+      photoSlot.innerHTML = "";
+      photoSlot.appendChild(createMediaFrame({
+        filename: team.photo,
+        alt: team.name,
+        objectPosition: team.objectPosition,
+        scale: team.scale,
+        ratioClass: "ratio-team",
+        fallbackTitle: team.initials,
+        fallbackIcon: "🎉",
+        accent: "#e0b861"
+      }));
+
+      const digitsEl = document.getElementById("finale-code-digits");
+      digitsEl.innerHTML = String(team.lockCode)
+        .replace(/[^0-9]/g, "")
+        .split("")
+        .map(d => `<div class="code-digit-box">${d}</div>`)
+        .join("");
+
+      showView("view-finale");
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const container = document.getElementById("confetti-container");
+      container.innerHTML = "";
+      const colors = ["#e0b861", "#f3d88e", "#a62639", "#3fa36c", "#fdf8ef"];
+
+      for (let i = 0; i < 65; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = `${2.2 + Math.random() * 2.2}s`;
+        piece.style.animationDelay = `${Math.random() * 0.55}s`;
+        container.appendChild(piece);
+      }
+      setTimeout(() => { container.innerHTML = ""; }, 5000);
+    }
+
+    /* ==========================================================================
+       SCHNEFALL (leichtgewichtiges Canvas, respektiert prefers-reduced-motion)
+       ========================================================================== */
+    function initSnowfall() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0, height = 0;
+      const flakes = [];
+      const count = window.innerWidth < 600 ? 40 : 70;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.2 + Math.random() * 2.4,
+          sy: 0.4 + Math.random() * 0.85,
+          sx: (Math.random() - 0.5) * 0.35,
+          a: 0.25 + Math.random() * 0.5
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253, 248, 239, ${f.a})`;
+          ctx.fill();
+
+          f.y += f.sy;
+          f.x += f.sx;
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 6) f.x = -6;
+          if (f.x < -6) f.x = width + 6;
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    /* ==========================================================================
+       EVENTS & INITIALISIERUNG
+       ========================================================================== */
+    document.getElementById("btn-intro-back").addEventListener("click", renderOverview);
+    document.getElementById("btn-riddle-back").addEventListener("click", renderOverview);
+    document.getElementById("btn-finale-overview").addEventListener("click", renderOverview);
+
+    document.getElementById("btn-intro-start").addEventListener("click", () => {
+      const state = getTeamState(currentTeamId);
+      if (state.completed) renderFinale();
+      else renderRiddleView();
+    });
+
+    document.getElementById("btn-check-answer").addEventListener("click", checkCurrentAnswer);
+    document.getElementById("btn-next-riddle").addEventListener("click", goNextRiddle);
+
+    document.getElementById("riddle-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        checkCurrentAnswer();
+      }
+    });
+
+    document.getElementById("btn-hint-toggle").addEventListener("click", () => {
+      const box = document.getElementById("hint-box");
+      const open = box.classList.toggle("open");
+      document.getElementById("hint-chevron").textContent = open ? "▴" : "▾";
+      document.getElementById("btn-hint-toggle").setAttribute("aria-expanded", String(open));
+    });
+
+    document.getElementById("btn-grinch-retry").addEventListener("click", () => {
+      document.getElementById("grinch-overlay").classList.remove("active");
+      if (currentTeamId !== null) {
+        resetTeamState(currentTeamId);
+        renderRiddleView();
+      }
+    });
+
+    document.getElementById("btn-finale-replay").addEventListener("click", () => {
+      if (currentTeamId !== null) {
+        resetTeamState(currentTeamId);
+        openTeam(currentTeamId);
+      }
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      resetAllStates();
+      renderOverview();
+    });
+
+    window.addEventListener("load", () => {
+      initSnowfall();
+
+      // URL-Parameter für QR-Codes: ?paar=1..4 oder ?paar=antonia-diana
+      const params = new URLSearchParams(window.location.search);
+      const teamParam = params.get("paar");
+      const matchedTeam = getTeamByIdOrSlug(teamParam);
+
+      if (matchedTeam) {
+        openTeam(matchedTeam.id);
+      } else {
+        renderOverview();
+      }
+    });
+  </script>
+</body>
+</html>
