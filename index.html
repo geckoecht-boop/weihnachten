@@ -13,29 +13,26 @@
 
   <style>
     /* ========================================================================
-       DESIGN-TOKENS & BASIS-STYLING (Helles, farbenfrohes Winter-Design)
+       DESIGN TOKENS & GRUNDLAYOUT (Hell, farbenfroh, festlich, mobil-optimiert)
        ======================================================================== */
     :root {
-      --bg-sky-1: #dff3ff;
-      --bg-sky-2: #fef3f8;
-      --bg-sky-3: #fff8eb;
       --ink: #1e293b;
       --ink-soft: #475569;
       --card-bg: rgba(255, 255, 255, 0.92);
-      --card-border: rgba(255, 255, 255, 0.95);
-      --coral: #f43f5e;
-      --coral-dark: #e11d48;
-      --orange: #f97316;
-      --gold: #f59e0b;
-      --mint: #14b8a6;
+      --card-border: rgba(255, 255, 255, 0.96);
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --mint: #0d9488;
       --mint-dark: #0f766e;
+      --gold: #f59e0b;
+      --gold-deep: #b45309;
+      --violet: #7c3aed;
       --sky: #0284c7;
-      --purple: #8b5cf6;
-      --shadow-soft: 0 12px 32px rgba(15, 23, 42, 0.09);
-      --shadow-lift: 0 18px 40px rgba(15, 23, 42, 0.14);
-      --radius-xl: 26px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-card: 0 18px 42px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.09);
     }
 
     * {
@@ -47,38 +44,42 @@
 
     html, body {
       min-height: 100%;
-      width: 100%;
-      overflow-x: hidden;
-      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: linear-gradient(155deg, var(--bg-sky-1) 0%, var(--bg-sky-2) 52%, var(--bg-sky-3) 100%);
-      background-attachment: fixed;
+      background: linear-gradient(160deg, #dbeafe 0%, #fef3c7 48%, #fce7f3 100%);
+      overflow-x: hidden;
+      line-height: 1.45;
     }
 
-    /* Sanft eingeblendetes Winter-Hintergrundbild */
+    h1, h2, h3, .font-display {
+      font-family: "Fredoka", "Nunito", system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Hintergrundbild + weicher Pastell-Schleier für optimale Lesbarkeit */
     .bg-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-    }
-    .bg-layer.loaded {
-      opacity: 0.34;
-    }
-    .bg-tint {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(224, 242, 254, 0.25) 60%, rgba(255, 247, 237, 0.45) 100%);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.65), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(254, 240, 138, 0.45), transparent 45%),
+        linear-gradient(175deg, #dbeafe 0%, #f0f9ff 42%, #fff1f2 100%);
     }
 
-    /* Live-Schneefall & Funkel-Canvas */
-    #snow-canvas, #confetti-canvas {
+    .bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.52;
+      display: block;
+    }
+
+    /* Schneefall- & Konfetti-Canvases */
+    #snow-canvas,
+    #confetti-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -89,86 +90,96 @@
     #confetti-canvas { z-index: 60; }
 
     /* ========================================================================
-       ANIMIERTE BUNTE LICHTERKETTE OBEN
+       ANIMIERTE LICHTERKETTE OBEN
        ======================================================================== */
     .lights-bar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 36px;
-      z-index: 25;
+      height: 44px;
+      z-index: 20;
       pointer-events: none;
       overflow: hidden;
     }
+
     .lights-wire {
       position: absolute;
-      top: -12px;
-      left: -5%;
-      width: 110%;
-      height: 24px;
-      border-bottom: 2.5px solid #334155;
+      top: -18px;
+      left: -2%;
+      width: 104%;
+      height: 36px;
+      border-bottom: 3px solid #334155;
       border-radius: 50%;
     }
+
     .lights-row {
+      position: relative;
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      padding: 6px 10px 0;
+      padding: 10px 8px 0;
+      max-width: 1100px;
+      margin: 0 auto;
     }
+
     .bulb {
       width: 14px;
-      height: 18px;
+      height: 20px;
       border-radius: 50% 50% 55% 55%;
       position: relative;
-      animation: bulbGlow 2.4s ease-in-out infinite;
+      animation: bulbGlow 2.2s ease-in-out infinite;
+      box-shadow: 0 4px 14px currentColor;
     }
     .bulb::before {
       content: "";
       position: absolute;
-      top: -4px;
+      top: -5px;
       left: 3px;
       width: 8px;
-      height: 5px;
+      height: 6px;
+      border-radius: 3px 3px 1px 1px;
       background: #334155;
-      border-radius: 2px;
     }
-    .bulb.c1 { background: #fb7185; box-shadow: 0 0 12px #f43f5e; animation-delay: 0s; }
-    .bulb.c2 { background: #38bdf8; box-shadow: 0 0 12px #0284c7; animation-delay: 0.4s; }
-    .bulb.c3 { background: #fbbf24; box-shadow: 0 0 12px #f59e0b; animation-delay: 0.8s; }
-    .bulb.c4 { background: #34d399; box-shadow: 0 0 12px #10b981; animation-delay: 1.2s; }
-    .bulb.c5 { background: #c084fc; box-shadow: 0 0 12px #9333ea; animation-delay: 1.6s; }
+    .bulb:nth-child(4n+1) { color: #f43f5e; background: #fb7185; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { color: #f59e0b; background: #fbbf24; animation-delay: 0.55s; }
+    .bulb:nth-child(4n+3) { color: #10b981; background: #34d399; animation-delay: 1.1s; }
+    .bulb:nth-child(4n+4) { color: #0ea5e9; background: #38bdf8; animation-delay: 1.65s; }
+
     @keyframes bulbGlow {
-      0%, 100% { opacity: 0.65; transform: scale(0.94); }
-      50% { opacity: 1; transform: scale(1.08); }
+      0%, 100% { opacity: 0.55; transform: scale(0.94); filter: brightness(0.9); }
+      50% { opacity: 1; transform: scale(1.08); filter: brightness(1.25); }
     }
 
-    /* Audio-Stummschalt-Button oben rechts */
-    .audio-toggle {
+    /* ========================================================================
+       SCHWEBENDER TON-BUTTON OBEN RECHTS
+       ======================================================================== */
+    .audio-fab {
       position: fixed;
       top: 14px;
       right: 14px;
-      z-index: 40;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(8px);
+      z-index: 45;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      background: rgba(255, 255, 255, 0.94);
       color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
     }
-    .audio-toggle:hover { transform: scale(1.08); }
-    .audio-toggle:active { transform: scale(0.95); }
-    .audio-toggle.muted { color: #94a3b8; }
+    .audio-fab:hover { transform: scale(1.07); }
+    .audio-fab:active { transform: scale(0.95); }
+    .audio-fab.muted {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
 
     /* ========================================================================
-       HAUPTLAYOUT & ANSICHTEN
+       HAUPTCONTAINER & ANSICHTEN
        ======================================================================== */
     .app-container {
       position: relative;
@@ -176,41 +187,44 @@
       width: 100%;
       max-width: 820px;
       margin: 0 auto;
-      padding: 44px 16px 42px;
+      padding: 48px 16px 56px;
     }
 
     .view {
       display: none;
-      animation: viewIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: viewFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .view.active {
       display: block;
     }
-    @keyframes viewIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* ========================================================================
-       HERO / STARTSEITE
+       HERO & STARTSEITE
        ======================================================================== */
     .hero {
       text-align: center;
       margin-bottom: 22px;
     }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 2px solid #fde68a;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.14);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #d97706;
+      color: #b45309;
+      font-weight: 900;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
       margin-bottom: 12px;
     }
 
@@ -219,69 +233,74 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
-      flex-wrap: nowrap;
     }
-    .hero-icon-slot {
+
+    .hero-ornament {
       width: 52px;
       height: 52px;
-      flex: 0 0 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.16));
       animation: floatGentle 3.2s ease-in-out infinite;
     }
-    .hero-icon-slot.right { animation-delay: 1.4s; }
-    .hero-icon-slot img {
+    .hero-ornament.right { animation-delay: 1.4s; }
+    .hero-ornament img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.16));
+      display: block;
     }
+
     @keyframes floatGentle {
       0%, 100% { transform: translateY(0) rotate(-3deg); }
       50% { transform: translateY(-6px) rotate(3deg); }
     }
 
-    h1.hero-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(2rem, 6.2vw, 3.1rem);
+    .hero-title {
+      font-size: clamp(2rem, 6vw, 3rem);
       font-weight: 700;
-      line-height: 1.1;
-      background: linear-gradient(95deg, #e11d48 0%, #f97316 32%, #0284c7 68%, #0d9488 100%);
+      line-height: 1.08;
+      background: linear-gradient(95deg, #e11d48 0%, #f59e0b 48%, #0284c7 100%);
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       background-clip: text;
-      filter: drop-shadow(0 3px 0 rgba(255, 255, 255, 0.85));
+      color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.85));
     }
 
     .hero-subtitle {
-      max-width: 540px;
+      max-width: 580px;
       margin: 0 auto;
-      font-size: clamp(0.95rem, 2.7vw, 1.08rem);
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--ink-soft);
-      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 8px 16px;
+      border-radius: 16px;
+      backdrop-filter: blur(6px);
     }
 
-    /* Großes Gruppenbild (4:3 mit weißem Bilderrahmen) */
-    .hero-photo-card {
+    /* Gruppenbild-Rahmen (4:3, object-position 50% 58%) */
+    .group-photo-card {
       background: #ffffff;
       padding: 10px;
       border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-soft);
-      margin: 0 auto 26px;
+      box-shadow: var(--shadow-card);
+      margin: 0 auto 28px;
       max-width: 680px;
     }
-    .hero-photo-wrap {
+
+    .group-photo-frame {
       width: 100%;
       aspect-ratio: 4 / 3;
-      border-radius: calc(var(--radius-xl) - 8px);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       background: linear-gradient(135deg, #bae6fd 0%, #ffe4e6 100%);
-      position: relative;
     }
-    .hero-photo-wrap img {
+
+    .group-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -289,22 +308,19 @@
       display: block;
     }
 
-    /* Abschnittsüberschrift */
     .section-heading {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.35rem, 4vw, 1.7rem);
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 18px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
     }
 
-    /* ========================================================================
-       TEAM-GRID (2x2 auf Tablet/Desktop & sauber lesbar mobil)
-       ======================================================================== */
+    /* Team-Raster: 2x2 auf Tablet/Desktop & größeren Handys, 1 Spalte auf ganz schmalen Displays */
     .teams-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -312,15 +328,11 @@
       max-width: 720px;
       margin: 0 auto;
     }
-    @media (max-width: 480px) {
+
+    @media (max-width: 460px) {
       .teams-grid {
         grid-template-columns: 1fr;
         gap: 16px;
-      }
-      .hero-icon-slot {
-        width: 40px;
-        height: 40px;
-        flex: 0 0 40px;
       }
     }
 
@@ -328,49 +340,58 @@
       background: var(--card-bg);
       border-radius: var(--radius-xl);
       padding: 12px 12px 16px;
-      border: 3px solid var(--team-accent, #f43f5e);
-      box-shadow: var(--shadow-soft);
+      border: 3px solid var(--team-accent, #e11d48);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 12px;
       cursor: pointer;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
     }
     .team-card:hover {
       transform: translateY(-5px);
-      box-shadow: var(--shadow-lift);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16);
     }
     .team-card:active {
-      transform: scale(0.985);
+      transform: scale(0.98);
     }
 
-    /* 3:4 Hochformat für die 4 Team-Bilder */
-    .team-photo-wrap {
+    /* Alle 4 Team-Bilder im 3:4-Hochformat */
+    .team-photo-box {
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%);
+      background: linear-gradient(145deg, #e0f2fe, #fce7f3);
       position: relative;
     }
-    .team-photo-wrap img {
+
+    .team-photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s ease;
+      transition: transform 0.35s ease;
     }
-    .team-card:hover .team-photo-wrap img {
+    .team-card:hover .team-photo-box img {
       transform: scale(1.03);
     }
 
     .team-name {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
       text-align: center;
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
       color: var(--ink);
-      line-height: 1.2;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      opacity: 0.85;
     }
 
     /* ========================================================================
@@ -381,241 +402,211 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 999px;
       border: none;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.05rem;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-size: 1.04rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      text-decoration: none;
+      min-height: 48px;
     }
     .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-full { width: 100%; }
 
     .btn-primary {
+      background: linear-gradient(135deg, #f43f5e 0%, #f97316 100%);
       color: #ffffff;
-      background: linear-gradient(95deg, #f43f5e 0%, #f97316 100%);
-      box-shadow: 0 8px 18px rgba(244, 63, 94, 0.28);
-    }
-    .btn-mint {
-      color: #ffffff;
-      background: linear-gradient(95deg, #14b8a6 0%, #0284c7 100%);
-      box-shadow: 0 8px 18px rgba(20, 184, 166, 0.28);
-    }
-    .btn-soft {
-      color: var(--ink);
-      background: #f1f5f9;
-      border: 2px solid #e2e8f0;
-      width: auto;
-      padding: 10px 18px;
-      font-size: 0.96rem;
+      box-shadow: 0 10px 22px rgba(244, 63, 94, 0.32);
     }
 
-    /* Footer */
-    .footer-note {
-      text-align: center;
-      margin-top: 30px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--ink-soft);
-      opacity: 0.85;
+    .btn-mint {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(13, 148, 136, 0.28);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn-hint {
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #fde68a;
+      padding: 9px 16px;
+      font-size: 0.94rem;
+      min-height: 42px;
     }
 
     /* ========================================================================
        RÄTSEL-ANSICHT
        ======================================================================== */
-    .quiz-topbar {
+    .riddle-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
       flex-wrap: wrap;
+      margin-bottom: 16px;
     }
-    .btn-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--ink);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-    }
+
     .team-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px 6px 6px;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 6px 16px 6px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid var(--team-accent, #f43f5e);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
+      border: 2px solid var(--team-accent, #e11d48);
+      box-shadow: var(--shadow-soft);
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
     }
+
     .team-chip-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
       overflow: hidden;
-      flex: 0 0 30px;
+      flex-shrink: 0;
+      background: #e0f2fe;
     }
     .team-chip-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .hearts-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
+    /* Animierter Zuckerstangen-Fortschrittsbalken */
+    .candy-progress-wrap {
+      background: rgba(255, 255, 255, 0.9);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
-    }
-    .heart-slot {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-    .heart-slot.lost {
-      opacity: 0.28;
-      transform: scale(0.82);
+      padding: 6px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+      border: 2px solid #ffffff;
     }
 
-    /* Zuckerstangen-Fortschrittsbalken */
-    .progress-card {
-      background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-soft);
-    }
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      margin-bottom: 8px;
-    }
-    .candy-track {
-      width: 100%;
-      height: 16px;
+    .candy-progress-track {
+      height: 18px;
       border-radius: 999px;
       background: #e2e8f0;
       overflow: hidden;
-      padding: 2px;
+      position: relative;
     }
-    .candy-fill {
+
+    .candy-progress-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
       background-image: repeating-linear-gradient(
         -45deg,
-        #f43f5e,
-        #f43f5e 10px,
-        #ffffff 10px,
-        #ffffff 20px,
-        #14b8a6 20px,
-        #14b8a6 30px
+        #e11d48,
+        #e11d48 12px,
+        #ffffff 12px,
+        #ffffff 24px
       );
-      background-size: 42px 42px;
-      animation: candyMove 1.4s linear infinite;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      background-size: 34px 34px;
+      animation: candyMove 1.1s linear infinite;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.4);
     }
+
     @keyframes candyMove {
       from { background-position: 0 0; }
-      to { background-position: 42px 0; }
+      to { background-position: 34px 0; }
     }
 
-    /* Gesammelte Ziffern (für CODE_MODE = "per_riddle") */
-    .collected-digits {
-      display: none;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .collected-digits.visible { display: flex; }
-    .digit-pill {
-      width: 40px;
-      height: 44px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 2px dashed #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: #94a3b8;
-    }
-    .digit-pill.unlocked {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border: 2px solid #f59e0b;
-      color: #92400e;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
-    }
-
-    /* Rätsel-Karte */
     .riddle-card {
       background: var(--card-bg);
       border-radius: var(--radius-xl);
-      padding: 24px 20px;
-      box-shadow: var(--shadow-soft);
-      border: 2px solid rgba(255, 255, 255, 0.95);
-    }
-    .riddle-card.shake {
-      animation: cardShake 0.45s ease;
-    }
-    @keyframes cardShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-10px); }
-      40% { transform: translateX(10px); }
-      60% { transform: translateX(-7px); }
-      80% { transform: translateX(7px); }
+      padding: 18px;
+      border: 3px solid var(--card-border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .riddle-step-tag {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
+    .riddle-photo-box {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid #ffffff;
       background: #e0f2fe;
-      color: #0369a1;
-      font-family: 'Fredoka', sans-serif;
+    }
+    .riddle-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Frage-Zeile + Runder Vorlese-Button */
+    .question-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid #dbeafe;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+
+    .question-text {
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-size: clamp(1.16rem, 3.6vw, 1.42rem);
       font-weight: 600;
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-    }
-    .riddle-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.3rem, 4vw, 1.65rem);
-      font-weight: 700;
       color: var(--ink);
-      margin-bottom: 10px;
+      line-height: 1.35;
+      flex: 1;
     }
-    .riddle-question {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-      line-height: 1.55;
-      margin-bottom: 18px;
+
+    .speak-btn {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .speak-btn:hover { transform: scale(1.07); }
+    .speak-btn:active { transform: scale(0.94); }
+    .speak-btn.speaking {
+      background: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%);
+      animation: speakPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes speakPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55);
+      }
+      50% {
+        transform: scale(1.09);
+        box-shadow: 0 0 0 14px rgba(225, 29, 72, 0);
+      }
     }
 
     .answer-form {
@@ -623,14 +614,22 @@
       flex-direction: column;
       gap: 12px;
     }
+
+    .answer-input-wrap {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .answer-input {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
+      flex: 1 1 220px;
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 999px;
       border: 2.5px solid #cbd5e1;
       background: #ffffff;
-      font-family: 'Nunito', sans-serif;
-      font-size: 1.05rem;
+      font-family: "Nunito", sans-serif;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--ink);
       outline: none;
@@ -638,360 +637,423 @@
     }
     .answer-input:focus {
       border-color: var(--sky);
-      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16);
+    }
+    .answer-input.shake {
+      border-color: var(--rose);
+      background: #fff1f2;
+      animation: inputShake 0.46s ease;
     }
 
-    .feedback-msg {
-      min-height: 1.4em;
-      font-weight: 800;
-      font-size: 0.96rem;
-      text-align: center;
-      margin-top: 6px;
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
     }
-    .feedback-msg.error { color: var(--coral-dark); }
-    .feedback-msg.success { color: var(--mint-dark); }
 
     .hint-area {
-      margin-top: 14px;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
     }
+
     .hint-box {
       display: none;
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
+      width: 100%;
       background: #fffbeb;
-      border: 2px solid #fde68a;
-      color: #92400e;
+      border: 2px dashed #f59e0b;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
       font-weight: 700;
-      font-size: 0.94rem;
+      color: #92400e;
+      font-size: 0.96rem;
     }
-    .hint-box.visible { display: block; }
+    .hint-box.open {
+      display: block;
+      animation: viewFadeIn 0.25s ease;
+    }
 
     /* ========================================================================
-       SIEGES-ANSICHT
+       MUFFEL-SPRINT, MUFFEL-SPRECHBLASE, RENTIER-LOB & GUCK-MUFFEL
+       ======================================================================== */
+    .muffel-sprint {
+      position: fixed;
+      bottom: 14%;
+      left: -260px;
+      width: 210px;
+      height: 210px;
+      z-index: 55;
+      pointer-events: none;
+      display: none;
+      filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.28));
+    }
+    .muffel-sprint.run {
+      display: block;
+      animation: muffelRunAcross 1.55s cubic-bezier(0.35, 0.05, 0.65, 0.95) forwards;
+    }
+    .muffel-sprint img,
+    .muffel-sprint svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @keyframes muffelRunAcross {
+      0% { transform: translateX(0) translateY(0) rotate(-4deg); }
+      25% { transform: translateX(35vw) translateY(-18px) rotate(4deg); }
+      50% { transform: translateX(70vw) translateY(6px) rotate(-5deg); }
+      75% { transform: translateX(105vw) translateY(-16px) rotate(5deg); }
+      100% { transform: translateX(140vw) translateY(0) rotate(-3deg); }
+    }
+
+    /* Feedback-Overlay für Muffel-Lachen oder Rentier-Loben */
+    .feedback-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 140%);
+      z-index: 52;
+      width: min(92vw, 460px);
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 14px 18px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.25);
+      border: 3px solid #e11d48;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .feedback-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .feedback-toast.praise {
+      border-color: #10b981;
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+    }
+    .feedback-toast.tease {
+      border-color: #f43f5e;
+      background: linear-gradient(135deg, #ffffff 0%, #fff1f2 100%);
+    }
+
+    .feedback-avatar {
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .feedback-avatar img,
+    .feedback-avatar svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .feedback-content {
+      flex: 1;
+    }
+    .feedback-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+    .feedback-toast.praise .feedback-label { color: #059669; }
+    .feedback-toast.tease .feedback-label { color: #e11d48; }
+
+    .feedback-msg {
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* Easter-Egg Guck-Muffel am rechten Rand */
+    .peek-muffel {
+      position: fixed;
+      right: -135px;
+      bottom: 92px;
+      width: 130px;
+      height: 130px;
+      z-index: 40;
+      cursor: pointer;
+      transition: right 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.22));
+    }
+    .peek-muffel.visible {
+      right: -16px;
+    }
+    .peek-muffel img,
+    .peek-muffel svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ========================================================================
+       SIEGESBILDSCHIRM MIT GOLDENEM ZAHLENSCHLOSS-RUBBELLOS
        ======================================================================== */
     .victory-card {
       background: var(--card-bg);
       border-radius: var(--radius-xl);
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: var(--shadow-lift);
+      padding: 26px 18px 28px;
       border: 3px solid #fde68a;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-    .victory-media {
-      width: 185px;
-      height: 185px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: bounceWin 2.2s ease-in-out infinite;
-    }
-    .victory-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.18));
-    }
-    @keyframes bounceWin {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    .victory-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.6rem, 5vw, 2.2rem);
-      color: var(--ink);
-    }
-
-    .code-dials {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin: 6px 0;
-    }
-    .code-dial {
-      width: 58px;
-      height: 70px;
-      border-radius: 16px;
-      background: linear-gradient(160deg, #fef08a 0%, #f59e0b 100%);
-      border: 3px solid #ffffff;
-      box-shadow: 0 10px 20px rgba(245, 158, 11, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 2.1rem;
-      font-weight: 700;
-      color: #451a03;
-    }
-
-    /* ========================================================================
-       INTERAKTIVE OVERLAYS: MUFFEL-SPRINT, RENTIER-LOB, GUCK-MUFFEL, GAME OVER
-       ======================================================================== */
-    .muffel-sprint {
-      position: fixed;
-      bottom: 18%;
-      left: -260px;
-      z-index: 55;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      opacity: 0;
-    }
-    .muffel-sprint.run {
-      animation: sprintAcross 2.35s cubic-bezier(0.32, 0.05, 0.68, 0.95) forwards;
-    }
-    @keyframes sprintAcross {
-      0% { left: -240px; opacity: 1; transform: translateY(0) rotate(-4deg); }
-      25% { transform: translateY(-16px) rotate(4deg); }
-      50% { transform: translateY(0) rotate(-4deg); }
-      75% { transform: translateY(-14px) rotate(4deg); }
-      100% { left: calc(100vw + 240px); opacity: 1; transform: translateY(0) rotate(-2deg); }
-    }
-    .muffel-sprint-media {
-      width: 165px;
-      height: 165px;
-    }
-    .muffel-sprint-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.22));
-    }
-
-    .speech-bubble {
-      background: #ffffff;
-      color: var(--ink);
-      padding: 10px 16px;
-      border-radius: 18px;
-      border: 2.5px solid var(--coral);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.96rem;
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
-      margin-bottom: 6px;
-      max-width: 240px;
+      box-shadow: var(--shadow-card);
       text-align: center;
-      white-space: normal;
-    }
-    .speech-bubble.praise {
-      border-color: var(--mint);
-      color: var(--mint-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
     }
 
-    /* Lobendes Rentier Popup */
-    .reindeer-popup {
-      position: fixed;
-      bottom: -280px;
+    .victory-reindeer {
+      width: 164px;
+      height: 164px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 12px 22px rgba(245, 158, 11, 0.28));
+      animation: victoryBounce 2.2s ease-in-out infinite;
+    }
+    .victory-reindeer img,
+    .victory-reindeer svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @keyframes victoryBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.03); }
+    }
+
+    .victory-title {
+      font-size: clamp(1.65rem, 5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1.15;
+    }
+
+    .victory-sub {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      max-width: 480px;
+    }
+
+    /* Goldenes Zahlenschloss mit integriertem Rubbellos */
+    .padlock-stage {
+      position: relative;
+      width: min(100%, 340px);
+      margin: 6px auto 4px;
+      padding-top: 66px;
+    }
+
+    .padlock-shackle {
+      position: absolute;
+      top: 0;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 55;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 156px;
+      height: 92px;
+      border: 18px solid #cbd5e1;
+      border-bottom: none;
+      border-radius: 90px 90px 0 0;
+      box-shadow:
+        inset 0 6px 8px rgba(255, 255, 255, 0.9),
+        0 6px 14px rgba(15, 23, 42, 0.16);
+      background: transparent;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reindeer-popup.show {
-      bottom: 24px;
-    }
-    .reindeer-popup-media {
-      width: 175px;
-      height: 175px;
-    }
-    .reindeer-popup-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.22));
+    .padlock-stage.unlocked .padlock-shackle {
+      transform: translateX(-50%) translateY(-16px) rotate(-8deg);
     }
 
-    /* Neugieriger Guck-Muffel am rechten Rand (Easter-Egg) */
-    .peeking-muffel {
-      position: fixed;
-      right: -135px;
-      bottom: 26px;
-      z-index: 35;
-      display: flex;
-      align-items: flex-end;
-      cursor: pointer;
-      transition: right 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .peeking-muffel.peek {
-      right: -18px;
-    }
-    .peeking-muffel-media {
-      width: 118px;
-      height: 118px;
-    }
-    .peeking-muffel-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(-6px 8px 14px rgba(15, 23, 42, 0.2));
-    }
-    .peek-bubble {
-      position: absolute;
-      right: 108px;
-      bottom: 64px;
-      background: #ffffff;
-      border: 2px solid var(--mint);
-      border-radius: 16px;
-      padding: 8px 12px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ink);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
-      white-space: nowrap;
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      pointer-events: none;
-    }
-    .peek-bubble.show {
-      opacity: 1;
-      transform: scale(1);
+    .padlock-body {
+      position: relative;
+      background: linear-gradient(155deg, #fde047 0%, #f59e0b 48%, #b45309 100%);
+      border-radius: 30px;
+      padding: 20px 16px 22px;
+      box-shadow:
+        inset 0 4px 10px rgba(255, 255, 255, 0.72),
+        inset 0 -8px 16px rgba(120, 53, 15, 0.42),
+        0 18px 36px rgba(180, 83, 9, 0.34);
+      border: 3px solid #fef08a;
     }
 
-    /* Game-Over Overlay */
-    .overlay-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .overlay-backdrop.show {
+    .padlock-header {
       display: flex;
-    }
-    .gameover-modal {
-      background: #ffffff;
-      border-radius: var(--radius-xl);
-      padding: 26px 22px;
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
-      border: 3px solid var(--coral);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      animation: viewIn 0.35s ease;
-    }
-    .gameover-media {
-      width: 175px;
-      height: 175px;
-    }
-    .gameover-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    /* Fallback-Container für fehlende Bilder */
-    .svg-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      color: var(--ink-soft);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
+      color: #78350f;
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-weight: 700;
       font-size: 0.95rem;
-      padding: 12px;
-      text-align: center;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 3px solid #78350f;
+      box-shadow: inset 0 4px 12px rgba(120, 53, 15, 0.22);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .code-underneath {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .code-digit {
+      width: 54px;
+      height: 70px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #1e293b 0%, #334155 50%, #0f172a 100%);
+      color: #fef08a;
+      font-family: "Fredoka", monospace;
+      font-size: 2.15rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.24),
+        0 4px 10px rgba(15, 23, 42, 0.35);
+      border: 2px solid #f59e0b;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.65s ease;
+    }
+    #scratch-canvas:active { cursor: grabbing; }
+    #scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-status {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #78350f;
+      min-height: 1.4em;
+    }
+
+    .lock-instruction {
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      color: #065f46;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      max-width: 440px;
+    }
+
+    /* Glitzerpartikel beim Rubbeln */
+    .sparkle-dot {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 65;
+      background: radial-gradient(circle, #ffffff 0%, #fde047 55%, #f59e0b 100%);
+      animation: sparkleFly 0.65s ease-out forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.1); }
     }
   </style>
 </head>
 <body>
-  <!-- Hintergrund-Ebenen -->
+  <!-- Hintergrundbild + Schneefall + Konfetti -->
   <div class="bg-layer" id="bg-layer"></div>
-  <div class="bg-tint"></div>
-  <canvas id="snow-canvas"></canvas>
-  <canvas id="confetti-canvas"></canvas>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Animierte Lichterkette -->
+  <!-- Bunte Lichterkette -->
   <div class="lights-bar" aria-hidden="true">
     <div class="lights-wire"></div>
-    <div class="lights-row" id="lights-row"></div>
-  </div>
-
-  <!-- Audio-Stummschalt-Button -->
-  <button type="button" class="audio-toggle" id="btn-audio-toggle" aria-label="Ton ein- oder ausschalten" title="Ton ein/aus"></button>
-
-  <!-- Muffel-Sprint (bei falscher Antwort) -->
-  <div class="muffel-sprint" id="muffel-sprint" aria-hidden="true">
-    <div class="speech-bubble" id="muffel-sprint-text">Hihi! Das Geschenk gehört fast mir!</div>
-    <div class="muffel-sprint-media" id="muffel-sprint-media"></div>
-  </div>
-
-  <!-- Lobendes Rentier (bei richtiger Antwort) -->
-  <div class="reindeer-popup" id="reindeer-popup" aria-hidden="true">
-    <div class="speech-bubble praise" id="reindeer-popup-text">Mega gelöst! Weiter so!</div>
-    <div class="reindeer-popup-media" id="reindeer-popup-media"></div>
-  </div>
-
-  <!-- Neugieriger Guck-Muffel (Easter-Egg) -->
-  <div class="peeking-muffel" id="peeking-muffel" role="button" tabindex="0" aria-label="Neugieriger Muffel">
-    <div class="peek-bubble" id="peek-bubble">Psst! Schaut genau aufs Bild!</div>
-    <div class="peeking-muffel-media" id="peeking-muffel-media"></div>
-  </div>
-
-  <!-- Game-Over Modal (0 Leben) -->
-  <div class="overlay-backdrop" id="gameover-overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
-    <div class="gameover-modal">
-      <div class="gameover-media" id="gameover-media"></div>
-      <h2 id="gameover-title" style="font-family:'Fredoka',sans-serif;font-size:1.6rem;color:#e11d48;">Oh nein! Muffel hat das Geschenk!</h2>
-      <p style="font-weight:700;color:var(--ink-soft);line-height:1.45;">
-        Alle 3 Herzen sind weg – aber keine Sorge, ihr könnt euch das Geschenk sofort zurückholen!
-      </p>
-      <button type="button" class="btn btn-primary" id="btn-gameover-retry">
-        <span id="gameover-retry-icon"></span>
-        <span>Nochmal versuchen!</span>
-      </button>
+    <div class="lights-row">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     </div>
   </div>
 
+  <!-- Globaler Ton-An/Aus-Button -->
+  <button type="button" class="audio-fab" id="btn-audio-toggle" aria-label="Ton umschalten" title="Ton an/aus"></button>
+
+  <!-- Sprintender Muffel (bei falscher Antwort) -->
+  <div class="muffel-sprint" id="muffel-sprint" aria-hidden="true"></div>
+
+  <!-- Feedback-Toast (Muffel-Lachen / Rentier-Loben) -->
+  <div class="feedback-toast" id="feedback-toast" role="status" aria-live="polite">
+    <div class="feedback-avatar" id="feedback-avatar"></div>
+    <div class="feedback-content">
+      <div class="feedback-label" id="feedback-label"></div>
+      <div class="feedback-msg" id="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- Easter-Egg Guck-Muffel -->
+  <div class="peek-muffel" id="peek-muffel" role="button" tabindex="0" aria-label="Neugieriger Muffel"></div>
+
   <!-- HAUPTCONTAINER -->
   <main class="app-container">
-    <!-- ANSICHT 1: STARTSEITE / TEAM-AUSWAHL -->
+    <!-- ANSICHT 1: STARTSEITE / TEAM-ÜBERSICHT -->
     <section id="view-start" class="view active" aria-label="Team-Übersicht">
       <header class="hero">
         <div class="eyebrow">
           <span id="eyebrow-star-l"></span>
-          <span id="app-subtitle">Frohe Weihnachten</span>
+          <span>Frohe Weihnachten</span>
           <span id="eyebrow-star-r"></span>
         </div>
 
         <div class="hero-title-row">
-          <div class="hero-icon-slot" id="hero-gift"></div>
-          <h1 class="hero-title" id="app-title">Weihnachten 2026</h1>
-          <div class="hero-icon-slot right" id="hero-lock"></div>
+          <div class="hero-ornament left" id="hero-gift"></div>
+          <h1 class="hero-title">Weihnachten 2026</h1>
+          <div class="hero-ornament right" id="hero-lock"></div>
         </div>
 
         <p class="hero-subtitle">
-          Wählt euer Team, löst die 5 Rätsel zu eurem Bild und knackt den geheimen Zahlencode für eure Geschenkbox!
+          Wählt euer Team, löst die Rätsel zu eurem Bild und knackt den geheimen Zahlencode für eure Geschenkbox!
         </p>
       </header>
 
-      <!-- Großes Gruppenbild -->
-      <div class="hero-photo-card">
-        <div class="hero-photo-wrap" id="group-photo-wrap"></div>
+      <div class="group-photo-card">
+        <div class="group-photo-frame" id="group-photo-frame"></div>
       </div>
 
       <h2 class="section-heading">
@@ -1000,84 +1062,95 @@
         <span id="heading-star-r"></span>
       </h2>
 
-      <!-- 2x2 Team-Raster -->
       <div class="teams-grid" id="teams-grid"></div>
 
-      <footer class="footer-note">
-        <span>Weihnachten 2026</span>
-      </footer>
+      <footer class="footer-note">Weihnachten 2026</footer>
     </section>
 
     <!-- ANSICHT 2: RÄTSEL-ANSICHT -->
-    <section id="view-quiz" class="view" aria-label="Rätsel">
-      <div class="quiz-topbar">
-        <button type="button" class="btn-back" id="btn-back">
+    <section id="view-riddle" class="view" aria-label="Rätsel-Ansicht">
+      <div class="riddle-topbar">
+        <button type="button" class="btn btn-soft" id="btn-back-start">
           <span id="back-icon"></span>
-          <span>Zurück</span>
+          <span>Zurück zur Übersicht</span>
         </button>
 
-        <div class="team-chip" id="quiz-team-chip">
-          <div class="team-chip-avatar" id="quiz-team-avatar"></div>
-          <span id="quiz-team-name">Team</span>
+        <div class="team-chip" id="riddle-team-chip">
+          <div class="team-chip-avatar" id="riddle-team-avatar"></div>
+          <span id="riddle-team-name"></span>
         </div>
-
-        <div class="hearts-bar" id="hearts-bar" aria-label="Verbleibende Leben"></div>
       </div>
 
-      <div class="progress-card">
-        <div class="progress-meta">
-          <span id="progress-label">Rätsel 1 von 5</span>
-          <span id="progress-percent">0%</span>
+      <div class="candy-progress-wrap" aria-label="Fortschritt">
+        <div class="candy-progress-track">
+          <div class="candy-progress-fill" id="candy-progress-fill"></div>
         </div>
-        <div class="candy-track">
-          <div class="candy-fill" id="candy-fill"></div>
-        </div>
-        <div class="collected-digits" id="collected-digits"></div>
       </div>
 
-      <div class="riddle-card" id="riddle-card">
-        <span class="riddle-step-tag" id="riddle-step-tag">Rätsel 1</span>
-        <h2 class="riddle-title" id="riddle-title">Rätseltitel</h2>
-        <p class="riddle-question" id="riddle-question">Hier steht die Frage zum Bild.</p>
+      <div class="riddle-card">
+        <div class="riddle-photo-box" id="riddle-photo-box"></div>
+
+        <!-- Frage-Zeile mit rundem Audio-/Vorlese-Button -->
+        <div class="question-row">
+          <p class="question-text" id="riddle-question"></p>
+          <button type="button" class="speak-btn" id="btn-speak-question" aria-label="Frage vorlesen" title="Frage vorlesen"></button>
+        </div>
 
         <form class="answer-form" id="answer-form" autocomplete="off">
-          <input
-            type="text"
-            class="answer-input"
-            id="answer-input"
-            placeholder="Eure Antwort hier eingeben..."
-            required
-          />
-          <button type="submit" class="btn btn-primary" id="btn-check">
-            <span id="check-btn-icon"></span>
-            <span>Antwort prüfen</span>
-          </button>
+          <div class="answer-input-wrap">
+            <input
+              type="text"
+              class="answer-input"
+              id="answer-input"
+              placeholder="Eure Antwort hier eingeben..."
+              aria-label="Antwort eingeben"
+              required
+            />
+            <button type="submit" class="btn btn-primary" id="btn-check-answer">
+              <span id="check-icon"></span>
+              <span>Antwort prüfen</span>
+            </button>
+          </div>
         </form>
 
-        <div class="feedback-msg" id="feedback-msg" role="status" aria-live="polite"></div>
-
-        <div class="hint-area">
-          <button type="button" class="btn btn-soft" id="btn-hint">Kleiner Tipp?</button>
+        <div class="hint-area" id="hint-area">
+          <button type="button" class="btn btn-hint" id="btn-toggle-hint">
+            <span id="hint-icon"></span>
+            <span>Hinweis anzeigen</span>
+          </button>
           <div class="hint-box" id="hint-box"></div>
         </div>
       </div>
     </section>
 
-    <!-- ANSICHT 3: SIEGES-ANSICHT -->
-    <section id="view-victory" class="view" aria-label="Geschafft">
+    <!-- ANSICHT 3: SIEGESBILDSCHIRM MIT ZAHLENSCHLOSS-RUBBELLOS -->
+    <section id="view-victory" class="view" aria-label="Geheimer Zahlencode">
       <div class="victory-card">
-        <div class="victory-media" id="victory-media"></div>
+        <div class="victory-reindeer" id="victory-reindeer"></div>
         <h2 class="victory-title" id="victory-title">Geschafft!</h2>
-        <p style="font-weight:800;color:var(--ink-soft);">
-          Ihr habt alle 5 Rätsel gelöst! Hier ist euer geheimer Zahlencode für die Geschenkbox:
+        <p class="victory-sub" id="victory-sub">Rubbelt jetzt euren geheimen Zahlencode frei!</p>
+
+        <div class="padlock-stage" id="padlock-stage">
+          <div class="padlock-shackle" aria-hidden="true"></div>
+          <div class="padlock-body">
+            <div class="padlock-header">
+              <span id="padlock-mini-icon"></span>
+              <span>Geheimer Zahlencode</span>
+            </div>
+            <div class="scratch-box" id="scratch-box">
+              <div class="code-underneath" id="code-underneath"></div>
+              <canvas id="scratch-canvas" aria-label="Rubbelfeld für den Zahlencode"></canvas>
+            </div>
+            <div class="scratch-status" id="scratch-status">Mit dem Finger oder der Maus freirubbeln!</div>
+          </div>
+        </div>
+
+        <p class="lock-instruction">
+          Stellt diesen Code jetzt am Zahlenschloss eurer Geschenkbox ein!
         </p>
 
-        <div class="code-dials" id="victory-code-dials"></div>
-
-        <button type="button" class="btn btn-soft" id="btn-copy-code">Code kopieren</button>
-        <div id="copy-feedback" style="font-size:0.88rem;font-weight:800;color:var(--mint-dark);min-height:1.2em;"></div>
-
-        <button type="button" class="btn btn-mint" id="btn-victory-back" style="max-width:280px;margin-top:4px;">
+        <button type="button" class="btn btn-mint" id="btn-victory-back">
+          <span id="victory-back-icon"></span>
           <span>Zurück zur Übersicht</span>
         </button>
       </div>
@@ -1086,137 +1159,262 @@
 
   <script>
     /* ========================================================================
-       ZENTRALES CONFIG-OBJEKT (Hier später echte Rätsel & Zahlencodes eintragen)
+       ZENTRALES CONFIG-OBJEKT
+       Hier kannst du später ganz einfach alle echten Rätsel, Antworten,
+       Hinweise und die 4 Zahlenschloss-Codes eintragen!
        ======================================================================== */
     const CONFIG = {
-      title: "Weihnachten 2026",
-      subtitle: "Frohe Weihnachten",
-      // "end" = Code wird erst ganz am Ende enthüllt | "per_riddle" = pro Rätsel eine Ziffer
-      CODE_MODE: "end",
-      MAX_LIVES: 3,
       groupPhotos: ["gruppenbild", "33180"],
-      teams: [
-        {
-          id: 1,
-          slug: "antonia-diana",
-          name: "Antonia & Diana",
-          accent: "#f43f5e",
-          photos: ["antonia-diana", "33187"],
-          photoPosition: "50% 85%",
-          code: "2412",
-          riddles: [
-            { title: "Rätsel 1: Genau hinschauen", question: "Platzhalter-Rätsel 1 für Antonia & Diana. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 2: Verstecktes Detail", question: "Platzhalter-Rätsel 2 für Antonia & Diana. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 3: Zählen macht schlau", question: "Platzhalter-Rätsel 3 für Antonia & Diana. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 4: Farben & Formen", question: "Platzhalter-Rätsel 4 für Antonia & Diana. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 5: Das große Finale", question: "Platzhalter-Rätsel 5 für Antonia & Diana. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." }
-          ]
-        },
-        {
-          id: 2,
-          slug: "vero-sven",
-          name: "Vero & Sven",
-          accent: "#14b8a6",
-          photos: ["vero-sven", "33184"],
-          photoPosition: "50% 100%",
-          code: "1224",
-          riddles: [
-            { title: "Rätsel 1: Genau hinschauen", question: "Platzhalter-Rätsel 1 für Vero & Sven. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 2: Verstecktes Detail", question: "Platzhalter-Rätsel 2 für Vero & Sven. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 3: Zählen macht schlau", question: "Platzhalter-Rätsel 3 für Vero & Sven. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 4: Farben & Formen", question: "Platzhalter-Rätsel 4 für Vero & Sven. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 5: Das große Finale", question: "Platzhalter-Rätsel 5 für Vero & Sven. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." }
-          ]
-        },
-        {
-          id: 3,
-          slug: "didi-natalie",
-          name: "Didi & Natalie",
-          accent: "#f59e0b",
-          photos: ["didi-natalie", "33182"],
-          photoPosition: "50% 60%",
-          code: "2026",
-          riddles: [
-            { title: "Rätsel 1: Genau hinschauen", question: "Platzhalter-Rätsel 1 für Didi & Natalie. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 2: Verstecktes Detail", question: "Platzhalter-Rätsel 2 für Didi & Natalie. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 3: Zählen macht schlau", question: "Platzhalter-Rätsel 3 für Didi & Natalie. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 4: Farben & Formen", question: "Platzhalter-Rätsel 4 für Didi & Natalie. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 5: Das große Finale", question: "Platzhalter-Rätsel 5 für Didi & Natalie. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." }
-          ]
-        },
-        {
-          id: 4,
-          slug: "laura-yannick-lu",
-          name: "Laura & Yannick + Lu",
-          accent: "#8b5cf6",
-          photos: ["laura-yannick-lu", "33181"],
-          photoPosition: "50% 15%",
-          code: "7788",
-          riddles: [
-            { title: "Rätsel 1: Genau hinschauen", question: "Platzhalter-Rätsel 1 für Laura & Yannick + Lu. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 2: Verstecktes Detail", question: "Platzhalter-Rätsel 2 für Laura & Yannick + Lu. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 3: Zählen macht schlau", question: "Platzhalter-Rätsel 3 für Laura & Yannick + Lu. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 4: Farben & Formen", question: "Platzhalter-Rätsel 4 für Laura & Yannick + Lu. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." },
-            { title: "Rätsel 5: Das große Finale", question: "Platzhalter-Rätsel 5 für Laura & Yannick + Lu. (Test-Antwort: demo)", answers: ["demo"], hint: "Gib zum Testen einfach demo ein." }
-          ]
-        }
+      muffelTeases: [
+        "Haha, daneben! Das Geschenk behalte ich!",
+        "Nichts da! So leicht knackt ihr das Schloss nicht!",
+        "Falsch geraten! Ich nehme die Plätzchen gleich mit!",
+        "Ohje, das war wohl nix! Versuch es nochmal!"
       ],
-      muffelTaunts: [
-        "Hihi! Daneben! Das Geschenk schnapp ich mir!",
-        "Oh Mann, knapp vorbei ist auch daneben!",
-        "Hehehe! Schaut lieber noch mal ganz genau aufs Bild!",
-        "Ups! Ein Herz weniger – ich rieche schon die Plätzchen!"
+      muffelPeekLines: [
+        "Psst! Ich sehe genau, dass ihr grübelt!",
+        "Hihi! Braucht ihr etwa einen Tipp?",
+        "Ich passe gut auf eure Geschenke auf!"
       ],
       reindeerPraises: [
-        "Mega gelöst! Ihr seid echte Weihnachts-Profis!",
-        "Juhu! Volltreffer! Weiter so!",
-        "Fantastisch! Das Zahlenschloss wackelt schon!",
-        "Richtig stark! Muffel hat keine Chance!"
+        "Fantastisch! Genau richtig gelöst!",
+        "Spitze gemacht! Weiter so!",
+        "Wunderbar! Ihr seid echte Weihnachtshelden!",
+        "Volltreffer! Das nächste Rätsel wartet schon!"
       ],
-      peekLines: [
-        "Psst! Ich behalte euer Geschenk im Auge!",
-        "Na, schon alle Details entdeckt?",
-        "Hihi! Kitzeln gilt nicht!"
+      teams: [
+        {
+          id: "antonia-diana",
+          name: "Antonia & Diana",
+          spokenName: "Antonia und Diana",
+          photos: ["antonia-diana", "33187"],
+          photoPosition: "50% 85%",
+          accent: "#e11d48",
+          code: "4829",
+          riddles: [
+            {
+              question: "Platzhalter-Rätsel 1 für Antonia & Diana: Wie lautet das Testwort?",
+              answers: ["demo"],
+              hint: "Das Testwort lautet: demo"
+            },
+            {
+              question: "Platzhalter-Rätsel 2 für Antonia & Diana: Gib das Testwort ein.",
+              answers: ["demo"],
+              hint: "Einfach demo eintippen."
+            },
+            {
+              question: "Platzhalter-Rätsel 3 für Antonia & Diana: Noch einmal das Testwort.",
+              answers: ["demo"],
+              hint: "Auch hier ist es demo."
+            }
+          ]
+        },
+        {
+          id: "vero-sven",
+          name: "Vero & Sven",
+          spokenName: "Vero und Sven",
+          photos: ["vero-sven", "33184"],
+          photoPosition: "50% 100%",
+          accent: "#0d9488",
+          code: "7315",
+          riddles: [
+            {
+              question: "Platzhalter-Rätsel 1 für Vero & Sven: Wie lautet das Testwort?",
+              answers: ["demo"],
+              hint: "Das Testwort lautet: demo"
+            },
+            {
+              question: "Platzhalter-Rätsel 2 für Vero & Sven: Gib das Testwort ein.",
+              answers: ["demo"],
+              hint: "Einfach demo eintippen."
+            },
+            {
+              question: "Platzhalter-Rätsel 3 für Vero & Sven: Noch einmal das Testwort.",
+              answers: ["demo"],
+              hint: "Auch hier ist es demo."
+            }
+          ]
+        },
+        {
+          id: "didi-natalie",
+          name: "Didi & Natalie",
+          spokenName: "Didi und Natalie",
+          photos: ["didi-natalie", "33182"],
+          photoPosition: "50% 60%",
+          accent: "#f59e0b",
+          code: "5904",
+          riddles: [
+            {
+              question: "Platzhalter-Rätsel 1 für Didi & Natalie: Wie lautet das Testwort?",
+              answers: ["demo"],
+              hint: "Das Testwort lautet: demo"
+            },
+            {
+              question: "Platzhalter-Rätsel 2 für Didi & Natalie: Gib das Testwort ein.",
+              answers: ["demo"],
+              hint: "Einfach demo eintippen."
+            },
+            {
+              question: "Platzhalter-Rätsel 3 für Didi & Natalie: Noch einmal das Testwort.",
+              answers: ["demo"],
+              hint: "Auch hier ist es demo."
+            }
+          ]
+        },
+        {
+          id: "laura-yannick-lu",
+          name: "Laura & Yannick + Lu",
+          spokenName: "Laura, Yannick und Lu",
+          photos: ["laura-yannick-lu", "33181"],
+          photoPosition: "50% 15%",
+          accent: "#7c3aed",
+          code: "2641",
+          riddles: [
+            {
+              question: "Platzhalter-Rätsel 1 für Laura & Yannick + Lu: Wie lautet das Testwort?",
+              answers: ["demo"],
+              hint: "Das Testwort lautet: demo"
+            },
+            {
+              question: "Platzhalter-Rätsel 2 für Laura & Yannick + Lu: Gib das Testwort ein.",
+              answers: ["demo"],
+              hint: "Einfach demo eintippen."
+            },
+            {
+              question: "Platzhalter-Rätsel 3 für Laura & Yannick + Lu: Noch einmal das Testwort.",
+              answers: ["demo"],
+              hint: "Auch hier ist es demo."
+            }
+          ]
+        }
       ]
     };
 
     /* ========================================================================
-       INLINE-SVG-ICONS (Kein einziges Unicode-Emoji)
+       INLINE-SVG-ICONS (Kein einziges Unicode-Emoji!)
        ======================================================================== */
     const ICONS = {
-      star: (color = "#f59e0b", size = 18) =>
-        `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>`,
-      heart: (filled = true) =>
-        `<svg width="22" height="22" viewBox="0 0 24 24" fill="${filled ? "#f43f5e" : "#cbd5e1"}" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
-      arrowLeft: () =>
-        `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>`,
-      check: () =>
-        `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
-      retry: () =>
-        `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
-      soundOn: () =>
-        `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
-      soundOff: () =>
-        `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
-      gift: () =>
-        `<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="6" fill="#f43f5e"/><rect x="8" y="18" width="48" height="10" rx="4" fill="#fb7185"/><rect x="28" y="18" width="8" height="38" fill="#fbbf24"/><path d="M32 18c-8 0-14-5-11-10s11 2 11 10zm0 0c8 0 14-5 11-10s-11 2-11 10z" fill="#f59e0b"/></svg>`,
-      lock: () =>
-        `<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/><rect x="14" y="26" width="36" height="28" rx="8" fill="#f59e0b"/><circle cx="32" cy="40" r="5" fill="#78350f"/></svg>`,
-      muffel: () =>
-        `<svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="68" r="36" fill="#2dd4bf"/><path d="M30 46c8-20 52-20 60 0z" fill="#ef4444"/><circle cx="92" cy="44" r="8" fill="#ffffff"/><circle cx="47" cy="64" r="6" fill="#0f172a"/><circle cx="73" cy="64" r="6" fill="#0f172a"/><path d="M44 80q16 12 32 0" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></svg>`,
-      reindeer: () =>
-        `<svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true"><path d="M38 36l-10-18M38 36l6-14M82 36l10-18M82 36l-6-14" stroke="#92400e" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="66" r="32" fill="#d97706"/><circle cx="48" cy="60" r="5" fill="#1e293b"/><circle cx="72" cy="60" r="5" fill="#1e293b"/><circle cx="60" cy="70" r="8" fill="#ef4444"/><path d="M48 82q12 9 24 0" fill="none" stroke="#451a03" stroke-width="3.5" stroke-linecap="round"/></svg>`
+      star: (color = "#f59e0b", size = 18) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" aria-hidden="true">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>`,
+      speakerOn: (size = 24) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>`,
+      speakerOff: (size = 24) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>`,
+      arrowLeft: (size = 20) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>`,
+      check: (size = 20) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>`,
+      bulb: (size = 18) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18h6"/>
+          <path d="M10 22h4"/>
+          <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+        </svg>`,
+      lockMini: (size = 18) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="3"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>`,
+      giftFallback: () => `
+        <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+          <rect x="10" y="24" width="44" height="32" rx="6" fill="#e11d48"/>
+          <rect x="6" y="16" width="52" height="12" rx="4" fill="#f43f5e"/>
+          <rect x="28" y="16" width="8" height="40" fill="#fbbf24"/>
+          <path d="M32 16 C24 4, 14 10, 22 16 Z" fill="#fbbf24"/>
+          <path d="M32 16 C40 4, 50 10, 42 16 Z" fill="#fbbf24"/>
+        </svg>`,
+      lockFallback: () => `
+        <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+          <path d="M20 28 V20 A12 12 0 0 1 44 20 V28" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+          <rect x="12" y="26" width="40" height="32" rx="8" fill="#f59e0b"/>
+          <circle cx="32" cy="40" r="5" fill="#78350f"/>
+          <rect x="30" y="42" width="4" height="9" rx="2" fill="#78350f"/>
+        </svg>`,
+      muffelFallback: () => `
+        <svg viewBox="0 0 120 120" width="90" height="90" aria-hidden="true">
+          <circle cx="60" cy="68" r="38" fill="#10b981"/>
+          <path d="M28 42 Q60 12 92 42 Z" fill="#e11d48"/>
+          <circle cx="94" cy="42" r="8" fill="#ffffff"/>
+          <rect x="26" y="38" width="68" height="10" rx="5" fill="#ffffff"/>
+          <circle cx="47" cy="64" r="6" fill="#ffffff"/><circle cx="48" cy="64" r="3" fill="#0f172a"/>
+          <circle cx="73" cy="64" r="6" fill="#ffffff"/><circle cx="72" cy="64" r="3" fill="#0f172a"/>
+          <path d="M44 82 Q60 94 76 82" fill="none" stroke="#064e3b" stroke-width="5" stroke-linecap="round"/>
+        </svg>`,
+      reindeerFallback: () => `
+        <svg viewBox="0 0 120 120" width="90" height="90" aria-hidden="true">
+          <path d="M36 34 L24 14 M32 24 L40 16 M84 34 L96 14 M88 24 L80 16" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="60" cy="68" r="34" fill="#d97706"/>
+          <ellipse cx="60" cy="78" rx="20" ry="14" fill="#fef3c7"/>
+          <circle cx="48" cy="60" r="5" fill="#1e293b"/>
+          <circle cx="72" cy="60" r="5" fill="#1e293b"/>
+          <circle cx="60" cy="72" r="8" fill="#e11d48"/>
+          <path d="M50 84 Q60 92 70 84" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+        </svg>`
     };
 
     /* ========================================================================
-       SPEICHER & ZUSTAND (localStorage ohne Reset-Button)
+       ROBUSTER BILD-LADER (probiert ./ und ./images/ mit gängigen Endungen)
        ======================================================================== */
-    const STORAGE_KEY = "weihnachten_2026_state_v1";
+    function loadSmartImg(containerEl, baseNames, altText, fallbackHtmlFn, objectPos = "center") {
+      if (!containerEl) return;
+      const exts = [".jpg", ".JPG", ".png", ".PNG", ".jpeg"];
+      const prefixes = ["./", "./images/"];
+      const candidates = [];
+
+      baseNames.forEach((base) => {
+        prefixes.forEach((prefix) => {
+          exts.forEach((ext) => {
+            candidates.push(prefix + base + ext);
+          });
+        });
+      });
+
+      const img = document.createElement("img");
+      img.alt = altText;
+      img.style.objectPosition = objectPos;
+
+      let idx = 0;
+      img.onerror = () => {
+        idx++;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          containerEl.innerHTML = fallbackHtmlFn ? fallbackHtmlFn() : "";
+        }
+      };
+
+      img.src = candidates[0];
+      containerEl.innerHTML = "";
+      containerEl.appendChild(img);
+    }
+
+    /* ========================================================================
+       STATE & LOCALSTORAGE
+       ======================================================================== */
+    const STORAGE_KEY = "weihnachten_2026_progress_v1";
     let audioEnabled = true;
     let audioCtx = null;
     let currentTeamId = null;
+    let isSpeakingQuestion = false;
+    let toastTimer = null;
+    let peekTimer = null;
 
-    function loadStore() {
+    function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return raw ? JSON.parse(raw) : {};
@@ -1225,94 +1423,28 @@
       }
     }
 
-    function saveStore(store) {
+    function saveProgress(data) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-      } catch (e) {}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        // Ignorieren, falls Private-Mode Storage blockiert
+      }
     }
 
     function getTeamState(teamId) {
-      const store = loadStore();
-      if (!store[teamId]) {
-        store[teamId] = { step: 0, lives: CONFIG.MAX_LIVES, completed: false };
-        saveStore(store);
-      }
-      return store[teamId];
+      const store = loadProgress();
+      return store[teamId] || { solvedIndex: 0, completed: false, scratched: false };
     }
 
     function updateTeamState(teamId, patch) {
-      const store = loadStore();
-      const cur = store[teamId] || { step: 0, lives: CONFIG.MAX_LIVES, completed: false };
-      store[teamId] = Object.assign({}, cur, patch);
-      saveStore(store);
-      return store[teamId];
+      const store = loadProgress();
+      const prev = store[teamId] || { solvedIndex: 0, completed: false, scratched: false };
+      store[teamId] = Object.assign({}, prev, patch);
+      saveProgress(store);
     }
 
     /* ========================================================================
-       ROBUSTE BILD-LADEFUNKTION (loadSmartImg)
-       Probiert automatisch Endungen (.jpg, .png, .jpeg, .JPG, .PNG) & ./images/
-       ======================================================================== */
-    function buildCandidates(baseNames) {
-      const exts = [".jpg", ".png", ".jpeg", ".JPG", ".PNG"];
-      const prefixes = ["./", "./images/"];
-      const list = [];
-      baseNames.forEach(name => {
-        if (/\.[a-zA-Z0-9]+$/.test(name)) {
-          prefixes.forEach(p => list.push(p + name));
-        } else {
-          prefixes.forEach(p => exts.forEach(ext => list.push(p + name + ext)));
-        }
-      });
-      return list;
-    }
-
-    function loadSmartImg(baseNames, alt, onFallback, imgStyle = "") {
-      const candidates = buildCandidates(baseNames);
-      const img = document.createElement("img");
-      img.alt = alt;
-      img.decoding = "async";
-      if (imgStyle) img.setAttribute("style", imgStyle);
-
-      let idx = 0;
-      function tryNext() {
-        if (idx >= candidates.length) {
-          if (typeof onFallback === "function") onFallback(img);
-          return;
-        }
-        img.src = candidates[idx++];
-      }
-      img.onerror = tryNext;
-      tryNext();
-      return img;
-    }
-
-    function mountSmartImg(container, baseNames, alt, fallbackFn, imgStyle = "") {
-      container.innerHTML = "";
-      const img = loadSmartImg(baseNames, alt, () => {
-        container.innerHTML = typeof fallbackFn === "function" ? fallbackFn() : "";
-      }, imgStyle);
-      container.appendChild(img);
-    }
-
-    function initBackgroundImage() {
-      const bg = document.getElementById("bg-layer");
-      const candidates = buildCandidates(["winter-bg"]);
-      let idx = 0;
-      const probe = new Image();
-      function tryNext() {
-        if (idx >= candidates.length) return;
-        probe.src = candidates[idx++];
-      }
-      probe.onload = () => {
-        bg.style.backgroundImage = `url("${probe.src}")`;
-        bg.classList.add("loaded");
-      };
-      probe.onerror = tryNext;
-      tryNext();
-    }
-
-    /* ========================================================================
-       AUDIO-SYSTEM (Web Audio API Sounds + deutsche Sprachausgabe)
+       WEB AUDIO API (Soundeffekte) & SPRACHAUSGABE (speechSynthesis)
        ======================================================================== */
     function ensureAudioCtx() {
       if (!audioCtx) {
@@ -1322,536 +1454,747 @@
       if (audioCtx && audioCtx.state === "suspended") {
         audioCtx.resume().catch(() => {});
       }
+      return audioCtx;
     }
 
-    function playTone(freq, duration, type = "sine", startOffset = 0, vol = 0.12) {
+    function playTone(freq, duration, type = "sine", vol = 0.14, delay = 0) {
       if (!audioEnabled) return;
-      ensureAudioCtx();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime + startOffset;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(vol, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + duration);
+      osc.stop(now + duration + 0.02);
     }
 
-    function playCorrectSound() {
-      playTone(587.33, 0.16, "triangle", 0, 0.14);
-      playTone(783.99, 0.18, "triangle", 0.11, 0.14);
-      playTone(1046.5, 0.32, "sine", 0.22, 0.15);
+    function playStartChime() {
+      playTone(523.25, 0.18, "triangle", 0.14, 0);
+      playTone(659.25, 0.18, "triangle", 0.14, 0.1);
+      playTone(783.99, 0.28, "triangle", 0.16, 0.2);
     }
 
-    function playWrongSound() {
-      playTone(280, 0.18, "sawtooth", 0, 0.09);
-      playTone(210, 0.28, "sawtooth", 0.15, 0.09);
+    function playSuccessChime() {
+      playTone(587.33, 0.16, "sine", 0.14, 0);
+      playTone(739.99, 0.16, "sine", 0.14, 0.09);
+      playTone(880.0, 0.22, "sine", 0.16, 0.18);
+      playTone(1174.66, 0.34, "triangle", 0.15, 0.28);
     }
 
-    function playVictorySound() {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-      notes.forEach((n, i) => playTone(n, 0.26, "triangle", i * 0.11, 0.14));
+    function playMuffelBoing() {
+      if (!audioEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+      osc.frequency.exponentialRampToValueAtTime(175, now + 0.38);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.44);
     }
 
-    function speakLine(text, mode = "reindeer") {
-      if (!audioEnabled || !("speechSynthesis" in window)) return;
+    function playFanfare() {
+      const notes = [
+        [523.25, 0.14, 0],
+        [659.25, 0.14, 0.12],
+        [783.99, 0.14, 0.24],
+        [1046.5, 0.42, 0.36],
+        [783.99, 0.14, 0.56],
+        [1046.5, 0.55, 0.7]
+      ];
+      notes.forEach(([f, d, t]) => playTone(f, d, "triangle", 0.16, t));
+    }
+
+    let lastScratchSound = 0;
+    function playScratchTick() {
+      if (!audioEnabled) return;
+      const nowMs = Date.now();
+      if (nowMs - lastScratchSound < 70) return;
+      lastScratchSound = nowMs;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const bufferSize = ctx.sampleRate * 0.04;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * 0.25;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 2600;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.08;
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    function pickGermanVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de") && /google|anna|petra|katja|hedda/i.test(v.name)) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de")) ||
+        null
+      );
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      setSpeakButtonState(false);
+    }
+
+    function speakText(text, { pitch = 1.05, rate = 1.0, force = false, onEnd = null } = {}) {
+      if (!("speechSynthesis" in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      if (!audioEnabled && !force) {
+        if (onEnd) onEnd();
+        return;
+      }
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "de-DE";
-        utter.rate = mode === "muffel" ? 1.12 : 1.05;
-        utter.pitch = mode === "muffel" ? 0.72 : 1.32;
-        const voices = window.speechSynthesis.getVoices();
-        const deVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
-        if (deVoice) utter.voice = deVoice;
+        utter.pitch = pitch;
+        utter.rate = rate;
+        const voice = pickGermanVoice();
+        if (voice) utter.voice = voice;
+        utter.onend = () => { if (onEnd) onEnd(); };
+        utter.onerror = () => { if (onEnd) onEnd(); };
         window.speechSynthesis.speak(utter);
-      } catch (e) {}
+      } catch (e) {
+        if (onEnd) onEnd();
+      }
     }
 
-    function updateAudioIcon() {
-      const btn = document.getElementById("btn-audio-toggle");
-      btn.innerHTML = audioEnabled ? ICONS.soundOn() : ICONS.soundOff();
-      btn.classList.toggle("muted", !audioEnabled);
+    function setSpeakButtonState(active) {
+      isSpeakingQuestion = active;
+      const btn = document.getElementById("btn-speak-question");
+      if (btn) btn.classList.toggle("speaking", active);
     }
 
     /* ========================================================================
-       ANIMATIONEN: SCHNEEFALL, KONFETTI, MUFFEL-SPRINT, RENTIER-LOB, GUCK-MUFFEL
+       SCHNEEFALL- & KONFETTI-ANIMATIONEN
        ======================================================================== */
     function initSnowCanvas() {
       const canvas = document.getElementById("snow-canvas");
       const ctx = canvas.getContext("2d");
-      let w = 0, h = 0;
-      const flakes = [];
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
 
-      function resize() {
+      const flakes = Array.from({ length: 58 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 3.2 + 1.2,
+        vy: Math.random() * 0.9 + 0.35,
+        vx: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.55 + 0.35
+      }));
+
+      window.addEventListener("resize", () => {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      for (let i = 0; i < 65; i++) {
-        flakes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 1.5 + Math.random() * 3.2,
-          vy: 0.45 + Math.random() * 1.1,
-          vx: (Math.random() - 0.5) * 0.5,
-          a: 0.4 + Math.random() * 0.55
-        });
-      }
+      });
 
       function tick() {
         ctx.clearRect(0, 0, w, h);
-        flakes.forEach(f => {
+        for (const f of flakes) {
           f.y += f.vy;
-          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
-          if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
-          if (f.x > w + 8) f.x = -8;
-          if (f.x < -8) f.x = w + 8;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+          if (f.y > h + 10) {
+            f.y = -10;
+            f.x = Math.random() * w;
+          }
+          if (f.x > w + 10) f.x = -10;
+          if (f.x < -10) f.x = w + 10;
+
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
           ctx.fill();
-        });
+        }
         requestAnimationFrame(tick);
       }
       tick();
     }
 
-    const confettiPieces = [];
+    let confettiParticles = [];
     let confettiRunning = false;
 
-    function fireConfetti(count = 90) {
+    function launchConfetti(count = 95) {
       const canvas = document.getElementById("confetti-canvas");
       const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ["#f43f5e", "#f59e0b", "#14b8a6", "#38bdf8", "#8b5cf6", "#fde047"];
+      const colors = ["#e11d48", "#f59e0b", "#10b981", "#0284c7", "#7c3aed", "#fb7185", "#fde047"];
 
       for (let i = 0; i < count; i++) {
-        confettiPieces.push({
-          x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
-          y: canvas.height * 0.45,
-          vx: (Math.random() - 0.5) * 12,
-          vy: -6 - Math.random() * 10,
-          size: 6 + Math.random() * 6,
-          rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 12,
+        confettiParticles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.28 + (Math.random() * 40 - 20),
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 12 - 4,
+          size: Math.random() * 7 + 5,
           color: colors[i % colors.length],
-          life: 110 + Math.random() * 40
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 14,
+          life: 1
         });
       }
 
       if (confettiRunning) return;
       confettiRunning = true;
 
-      function loop() {
+      function step() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = confettiPieces.length - 1; i >= 0; i--) {
-          const p = confettiPieces[i];
+        confettiParticles = confettiParticles.filter((p) => p.life > 0.02 && p.y < canvas.height + 30);
+        for (const p of confettiParticles) {
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.28;
+          p.vy += 0.32;
+          p.vx *= 0.99;
           p.rot += p.vrot;
-          p.life -= 1;
+          p.life -= 0.008;
+
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.life);
           ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
           ctx.restore();
-          if (p.life <= 0 || p.y > canvas.height + 20) {
-            confettiPieces.splice(i, 1);
-          }
         }
-        if (confettiPieces.length > 0) {
-          requestAnimationFrame(loop);
+        if (confettiParticles.length > 0) {
+          requestAnimationFrame(step);
         } else {
-          confettiRunning = false;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiRunning = false;
         }
       }
-      loop();
-    }
-
-    function triggerMuffelSprint() {
-      const el = document.getElementById("muffel-sprint");
-      const text = CONFIG.muffelTaunts[Math.floor(Math.random() * CONFIG.muffelTaunts.length)];
-      document.getElementById("muffel-sprint-text").textContent = text;
-      el.classList.remove("run");
-      void el.offsetWidth;
-      el.classList.add("run");
-      playWrongSound();
-      speakLine(text, "muffel");
-    }
-
-    let reindeerTimer = null;
-    function triggerReindeerPraise() {
-      const el = document.getElementById("reindeer-popup");
-      const text = CONFIG.reindeerPraises[Math.floor(Math.random() * CONFIG.reindeerPraises.length)];
-      document.getElementById("reindeer-popup-text").textContent = text;
-      el.classList.add("show");
-      playCorrectSound();
-      speakLine(text, "reindeer");
-      fireConfetti(70);
-      clearTimeout(reindeerTimer);
-      reindeerTimer = setTimeout(() => el.classList.remove("show"), 2200);
-    }
-
-    function initPeekingMuffel() {
-      const el = document.getElementById("peeking-muffel");
-      const bubble = document.getElementById("peek-bubble");
-      let hideTimer = null;
-
-      function showPeek() {
-        el.classList.add("peek");
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-          el.classList.remove("peek");
-          bubble.classList.remove("show");
-        }, 5500);
-      }
-
-      setInterval(() => {
-        if (Math.random() < 0.45) showPeek();
-      }, 14000);
-
-      function handleTap() {
-        const line = CONFIG.peekLines[Math.floor(Math.random() * CONFIG.peekLines.length)];
-        bubble.textContent = line;
-        bubble.classList.add("show");
-        speakLine(line, "muffel");
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-          bubble.classList.remove("show");
-          el.classList.remove("peek");
-        }, 3200);
-      }
-
-      el.addEventListener("click", handleTap);
-      el.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          handleTap();
-        }
-      });
+      step();
     }
 
     /* ========================================================================
-       ANSICHTEN-STEUERUNG & RENDERING
+       ANSICHTEN WECHSELN & STARTSEITE RENDERN
        ======================================================================== */
     function showView(viewId) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById(viewId).classList.add("active");
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderStartView() {
+    function renderStartGrid() {
       const grid = document.getElementById("teams-grid");
       grid.innerHTML = "";
 
-      CONFIG.teams.forEach(team => {
-        const st = getTeamState(team.id);
+      CONFIG.teams.forEach((team) => {
+        const state = getTeamState(team.id);
         const card = document.createElement("article");
         card.className = "team-card";
         card.style.setProperty("--team-accent", team.accent);
 
-        const photoWrap = document.createElement("div");
-        photoWrap.className = "team-photo-wrap";
-        mountSmartImg(
-          photoWrap,
-          team.photos,
-          team.name,
-          () => `<div class="svg-fallback">${ICONS.gift()}<span>${team.name}</span></div>`,
-          `object-position: ${team.photoPosition};`
-        );
+        const photoBox = document.createElement("div");
+        photoBox.className = "team-photo-box";
+        loadSmartImg(photoBox, team.photos, team.name, ICONS.giftFallback, team.photoPosition);
 
-        const title = document.createElement("h3");
+        const title = document.createElement("div");
         title.className = "team-name";
         title.textContent = team.name;
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = st.completed ? "btn btn-mint" : "btn btn-primary";
-        btn.textContent = st.completed ? "Code ansehen" : (st.step > 0 ? "Weiter" : "Starten");
+        btn.className = "btn btn-primary btn-full";
+        btn.textContent = state.completed ? "Code ansehen" : "Starten";
 
-        card.appendChild(photoWrap);
+        const openHandler = (e) => {
+          if (e) e.stopPropagation();
+          selectTeam(team.id, true);
+        };
+
+        card.addEventListener("click", openHandler);
+        btn.addEventListener("click", openHandler);
+
+        card.appendChild(photoBox);
         card.appendChild(title);
         card.appendChild(btn);
-
-        card.addEventListener("click", () => openTeam(team.id));
         grid.appendChild(card);
       });
     }
 
-    function openTeam(teamId) {
-      const team = CONFIG.teams.find(t => t.id === teamId);
+    function selectTeam(teamId, announceGreeting = true) {
+      const team = CONFIG.teams.find((t) => t.id === teamId);
       if (!team) return;
       currentTeamId = team.id;
-      const st = getTeamState(team.id);
-      if (st.completed) {
-        renderVictoryView(team);
-        showView("view-victory");
-      } else {
-        renderQuizView(team);
-        showView("view-quiz");
+      const state = getTeamState(team.id);
+
+      if (state.completed) {
+        openVictoryView(team, false);
+        return;
       }
+
+      if (announceGreeting) {
+        playStartChime();
+        const greetings = [
+          `Hallo ${team.spokenName}! Jetzt geht's los!`,
+          `Hallo ${team.spokenName}! Los geht's!`
+        ];
+        const line = greetings[Math.floor(Math.random() * greetings.length)];
+        speakText(line, { pitch: 1.15, rate: 1.04 });
+      }
+
+      openRiddleView(team);
     }
 
-    function renderQuizView(team) {
-      const st = getTeamState(team.id);
-      const total = team.riddles.length;
-      const riddle = team.riddles[st.step] || team.riddles[0];
+    /* ========================================================================
+       RÄTSEL-ANSICHT & FEEDBACK
+       ======================================================================== */
+    function openRiddleView(team) {
+      stopSpeech();
+      const state = getTeamState(team.id);
+      const riddle = team.riddles[state.solvedIndex] || team.riddles[0];
 
-      // Team-Chip
-      const chip = document.getElementById("quiz-team-chip");
+      const chip = document.getElementById("riddle-team-chip");
       chip.style.setProperty("--team-accent", team.accent);
-      document.getElementById("quiz-team-name").textContent = team.name;
-      mountSmartImg(
-        document.getElementById("quiz-team-avatar"),
+      document.getElementById("riddle-team-name").textContent = team.name;
+
+      loadSmartImg(
+        document.getElementById("riddle-team-avatar"),
         team.photos,
         team.name,
-        () => ICONS.star(team.accent, 20),
-        `object-position: ${team.photoPosition};`
+        ICONS.giftFallback,
+        team.photoPosition
       );
 
-      // Herzen
-      const heartsBar = document.getElementById("hearts-bar");
-      heartsBar.innerHTML = "";
-      for (let i = 0; i < CONFIG.MAX_LIVES; i++) {
-        const slot = document.createElement("span");
-        slot.className = "heart-slot" + (i >= st.lives ? " lost" : "");
-        slot.innerHTML = ICONS.heart(i < st.lives);
-        heartsBar.appendChild(slot);
-      }
+      loadSmartImg(
+        document.getElementById("riddle-photo-box"),
+        team.photos,
+        team.name,
+        ICONS.giftFallback,
+        team.photoPosition
+      );
 
-      // Zuckerstangen-Fortschritt
-      const pct = Math.round((st.step / total) * 100);
-      document.getElementById("progress-label").textContent = `Rätsel ${st.step + 1} von ${total}`;
-      document.getElementById("progress-percent").textContent = `${pct}%`;
-      document.getElementById("candy-fill").style.width = `${pct}%`;
+      // Fortschrittsbalken aktualisieren
+      const pct = Math.round((state.solvedIndex / team.riddles.length) * 100);
+      document.getElementById("candy-progress-fill").style.width = `${pct}%`;
 
-      // Optional: Ziffern pro Rätsel
-      const digitsWrap = document.getElementById("collected-digits");
-      if (CONFIG.CODE_MODE === "per_riddle") {
-        digitsWrap.classList.add("visible");
-        digitsWrap.innerHTML = "";
-        const chars = String(team.code).split("");
-        chars.forEach((ch, idx) => {
-          const pill = document.createElement("div");
-          const unlocked = idx < st.step;
-          pill.className = "digit-pill" + (unlocked ? " unlocked" : "");
-          pill.textContent = unlocked ? ch : "?";
-          digitsWrap.appendChild(pill);
-        });
-      } else {
-        digitsWrap.classList.remove("visible");
-      }
-
-      // Rätsel-Texte
-      document.getElementById("riddle-step-tag").textContent = `Rätsel ${st.step + 1} von ${total}`;
-      document.getElementById("riddle-title").textContent = riddle.title;
+      // Frage & Eingabe setzen
       document.getElementById("riddle-question").textContent = riddle.question;
-      document.getElementById("answer-input").value = "";
-      document.getElementById("feedback-msg").textContent = "";
-      document.getElementById("feedback-msg").className = "feedback-msg";
-      document.getElementById("hint-box").textContent = riddle.hint || "Schaut noch einmal ganz genau auf euer Bild!";
-      document.getElementById("hint-box").classList.remove("visible");
+      const input = document.getElementById("answer-input");
+      input.value = "";
+      input.classList.remove("shake");
 
-      setTimeout(() => document.getElementById("answer-input").focus(), 120);
+      // Hinweis zurücksetzen
+      const hintArea = document.getElementById("hint-area");
+      const hintBox = document.getElementById("hint-box");
+      hintBox.classList.remove("open");
+      if (riddle.hint) {
+        hintArea.style.display = "flex";
+        hintBox.textContent = riddle.hint;
+      } else {
+        hintArea.style.display = "none";
+      }
+
+      showView("view-riddle");
+      schedulePeekMuffel();
     }
 
-    function renderVictoryView(team) {
-      document.getElementById("victory-title").textContent = `Geschafft, ${team.name}!`;
-      const dials = document.getElementById("victory-code-dials");
-      dials.innerHTML = "";
-      String(team.code).split("").forEach(ch => {
-        const d = document.createElement("div");
-        d.className = "code-dial";
-        d.textContent = ch;
-        dials.appendChild(d);
-      });
-      document.getElementById("copy-feedback").textContent = "";
-      playVictorySound();
-      fireConfetti(140);
-      speakLine(`Herzlichen Glückwunsch ${team.name}! Ihr habt den geheimen Zahlencode geknackt!`, "reindeer");
+    function showFeedbackToast(type, label, message, imgNames, fallbackFn) {
+      const toast = document.getElementById("feedback-toast");
+      toast.classList.remove("praise", "tease", "show");
+      toast.classList.add(type);
+      document.getElementById("feedback-label").textContent = label;
+      document.getElementById("feedback-msg").textContent = message;
+      loadSmartImg(document.getElementById("feedback-avatar"), imgNames, label, fallbackFn);
+
+      requestAnimationFrame(() => toast.classList.add("show"));
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3600);
     }
 
-    function normalizeAnswer(str) {
-      return String(str || "")
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, " ");
+    function triggerMuffelSprint() {
+      const el = document.getElementById("muffel-sprint");
+      el.classList.remove("run");
+      void el.offsetWidth;
+      el.classList.add("run");
     }
 
     function handleAnswerSubmit(e) {
       e.preventDefault();
-      const team = CONFIG.teams.find(t => t.id === currentTeamId);
+      const team = CONFIG.teams.find((t) => t.id === currentTeamId);
       if (!team) return;
-      const st = getTeamState(team.id);
-      const riddle = team.riddles[st.step];
-      const userVal = normalizeAnswer(document.getElementById("answer-input").value);
-      const feedback = document.getElementById("feedback-msg");
 
+      const state = getTeamState(team.id);
+      const riddle = team.riddles[state.solvedIndex];
+      if (!riddle) return;
+
+      const input = document.getElementById("answer-input");
+      const userVal = input.value.trim().toLowerCase();
       if (!userVal) return;
 
-      const isCorrect = riddle.answers.some(a => normalizeAnswer(a) === userVal);
+      const accepted = (Array.isArray(riddle.answers) ? riddle.answers : [riddle.answers])
+        .map((a) => String(a).trim().toLowerCase());
 
-      if (isCorrect) {
-        feedback.textContent = "Richtig gelöst!";
-        feedback.className = "feedback-msg success";
-        const nextStep = st.step + 1;
+      if (accepted.includes(userVal)) {
+        // Richtige Antwort -> Lobendes Rentier
+        playSuccessChime();
+        launchConfetti(42);
+        const praise = CONFIG.reindeerPraises[Math.floor(Math.random() * CONFIG.reindeerPraises.length)];
+        showFeedbackToast("praise", "Rentier-Lob", praise, ["rentier-loben"], ICONS.reindeerFallback);
 
-        if (nextStep >= team.riddles.length) {
-          updateTeamState(team.id, { step: nextStep, completed: true });
-          renderStartView();
+        const nextIdx = state.solvedIndex + 1;
+        const isDone = nextIdx >= team.riddles.length;
+
+        if (isDone) {
+          updateTeamState(team.id, { solvedIndex: team.riddles.length, completed: true });
+          document.getElementById("candy-progress-fill").style.width = "100%";
           setTimeout(() => {
-            renderVictoryView(team);
-            showView("view-victory");
-          }, 550);
+            openVictoryView(team, true);
+          }, 1150);
         } else {
-          updateTeamState(team.id, { step: nextStep });
-          triggerReindeerPraise();
-          renderStartView();
-          setTimeout(() => renderQuizView(team), 950);
+          speakText(praise, { pitch: 1.25, rate: 1.05 });
+          updateTeamState(team.id, { solvedIndex: nextIdx });
+          setTimeout(() => {
+            openRiddleView(team);
+          }, 1650);
         }
       } else {
-        const nextLives = Math.max(0, st.lives - 1);
-        updateTeamState(team.id, { lives: nextLives });
-        const card = document.getElementById("riddle-card");
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
+        // Falsche Antwort -> Muffel-Action
+        input.classList.remove("shake");
+        void input.offsetWidth;
+        input.classList.add("shake");
+        playMuffelBoing();
+        triggerMuffelSprint();
 
-        feedback.textContent = nextLives > 0
-          ? `Leider falsch! Noch ${nextLives} ${nextLives === 1 ? "Herz" : "Herzen"} übrig.`
-          : "Keine Herzen mehr übrig!";
-        feedback.className = "feedback-msg error";
+        const tease = CONFIG.muffelTeases[Math.floor(Math.random() * CONFIG.muffelTeases.length)];
+        showFeedbackToast("tease", "Muffel kichert", tease, ["muffel-lachen"], ICONS.muffelFallback);
+        speakText(tease, { pitch: 0.72, rate: 0.95 });
+      }
+    }
 
-        // Herzen sofort aktualisieren
-        const heartsBar = document.getElementById("hearts-bar");
-        heartsBar.innerHTML = "";
-        for (let i = 0; i < CONFIG.MAX_LIVES; i++) {
-          const slot = document.createElement("span");
-          slot.className = "heart-slot" + (i >= nextLives ? " lost" : "");
-          slot.innerHTML = ICONS.heart(i < nextLives);
-          heartsBar.appendChild(slot);
+    /* Easter-Egg Guck-Muffel */
+    function schedulePeekMuffel() {
+      clearTimeout(peekTimer);
+      const peekEl = document.getElementById("peek-muffel");
+      peekEl.classList.remove("visible");
+
+      peekTimer = setTimeout(() => {
+        const riddleView = document.getElementById("view-riddle");
+        if (!riddleView.classList.contains("active")) return;
+        peekEl.classList.add("visible");
+        setTimeout(() => {
+          peekEl.classList.remove("visible");
+        }, 7000);
+      }, 11000);
+    }
+
+    /* ========================================================================
+       SIEGESBILDSCHIRM & ZAHLENSCHLOSS-RUBBELLOS
+       ======================================================================== */
+    function openVictoryView(team, announceBeforeScratch = true) {
+      stopSpeech();
+      clearTimeout(peekTimer);
+      document.getElementById("peek-muffel").classList.remove("visible");
+
+      const state = getTeamState(team.id);
+      document.getElementById("victory-title").textContent = `Geschafft, ${team.name}!`;
+      document.getElementById("victory-sub").textContent = state.scratched
+        ? "Euer geheimer Zahlencode ist bereits freigerubbelt!"
+        : "Alle Rätsel sind gelöst – rubbelt jetzt euren geheimen Zahlencode frei!";
+
+      // Ziffern unter dem Rubbelfeld rendern
+      const codeWrap = document.getElementById("code-underneath");
+      codeWrap.innerHTML = "";
+      String(team.code).split("").forEach((digit) => {
+        const span = document.createElement("span");
+        span.className = "code-digit";
+        span.textContent = digit;
+        codeWrap.appendChild(span);
+      });
+
+      showView("view-victory");
+      initScratchCard(team, state.scratched);
+
+      if (announceBeforeScratch && !state.scratched) {
+        const preMsg = `Super gemacht, ${team.spokenName}! Alle Rätsel sind gelöst – jetzt euren geheimen Code freirubbeln!`;
+        speakText(preMsg, { pitch: 1.2, rate: 1.03 });
+      }
+    }
+
+    function spawnSparkle(clientX, clientY) {
+      const dot = document.createElement("span");
+      dot.className = "sparkle-dot";
+      dot.style.left = `${clientX - 4}px`;
+      dot.style.top = `${clientY - 4}px`;
+      dot.style.setProperty("--dx", `${(Math.random() - 0.5) * 44}px`);
+      dot.style.setProperty("--dy", `${(Math.random() - 0.5) * 44 - 12}px`);
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 680);
+    }
+
+    function initScratchCard(team, alreadyScratched) {
+      const stage = document.getElementById("padlock-stage");
+      const statusEl = document.getElementById("scratch-status");
+      const oldCanvas = document.getElementById("scratch-canvas");
+      const canvas = oldCanvas.cloneNode(true);
+      oldCanvas.parentNode.replaceChild(canvas, oldCanvas);
+
+      stage.classList.toggle("unlocked", Boolean(alreadyScratched));
+
+      if (alreadyScratched) {
+        canvas.classList.add("revealed");
+        statusEl.textContent = "Code freigerubbelt!";
+        return;
+      }
+
+      canvas.classList.remove("revealed");
+      statusEl.textContent = "Mit dem Finger oder der Maus freirubbeln!";
+
+      const box = document.getElementById("scratch-box");
+      const rect = box.getBoundingClientRect();
+      const width = Math.max(240, Math.round(rect.width));
+      const height = Math.max(100, Math.round(rect.height));
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+
+      // Metallisch-goldene Rubbelfolie zeichnen
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, "#fef08a");
+      grad.addColorStop(0.35, "#f59e0b");
+      grad.addColorStop(0.68, "#fde047");
+      grad.addColorStop(1, "#d97706");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Feines Glitzermuster
+      for (let i = 0; i < 120; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.45)" : "rgba(180,83,9,0.22)";
+        ctx.beginPath();
+        ctx.arc(Math.random() * width, Math.random() * height, Math.random() * 2.2 + 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Aufschrift auf der Rubbelfolie
+      ctx.fillStyle = "#78350f";
+      ctx.font = "700 22px Fredoka, Nunito, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Hier freirubbeln!", width / 2, height / 2);
+
+      let isDrawing = false;
+      let revealed = false;
+      let moveCount = 0;
+
+      function getCoords(evt) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: ((clientX - r.left) / r.width) * canvas.width,
+          y: ((clientY - r.top) / r.height) * canvas.height,
+          clientX,
+          clientY
+        };
+      }
+
+      function scratchAt(evt) {
+        if (!isDrawing || revealed) return;
+        const { x, y, clientX, clientY } = getCoords(evt);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        playScratchTick();
+        if (Math.random() < 0.45) spawnSparkle(clientX, clientY);
+
+        moveCount++;
+        if (moveCount % 8 === 0) {
+          checkScratchProgress();
         }
+      }
 
-        if (nextLives <= 0) {
-          playWrongSound();
-          speakLine("Hahaha! Alle Herzen weg! Das Geschenk gehört mir! Versucht es gleich nochmal!", "muffel");
-          document.getElementById("gameover-overlay").classList.add("show");
+      function checkScratchProgress() {
+        if (revealed) return;
+        try {
+          const imgData = ctx.getImageData(0, 0, width, height).data;
+          let transparentPixels = 0;
+          const totalSampled = imgData.length / (4 * 8);
+          for (let i = 3; i < imgData.length; i += 4 * 8) {
+            if (imgData[i] < 128) transparentPixels++;
+          }
+          const ratio = transparentPixels / totalSampled;
+          if (ratio >= 0.55) {
+            completeScratch();
+          }
+        } catch (e) {
+          // Fallback falls getImageData nicht verfügbar
+        }
+      }
+
+      function completeScratch() {
+        if (revealed) return;
+        revealed = true;
+        canvas.classList.add("revealed");
+        stage.classList.add("unlocked");
+        statusEl.textContent = "Code freigerubbelt!";
+        document.getElementById("victory-sub").textContent = "Euer geheimer Zahlencode ist enthüllt!";
+        updateTeamState(team.id, { scratched: true });
+
+        playFanfare();
+        launchConfetti(140);
+        const postMsg = `Juhu, ${team.spokenName}! Euer Code ist freigerubbelt! Stellt ihn jetzt an eurem Zahlenschloss ein und öffnet eure Geschenkbox!`;
+        speakText(postMsg, { pitch: 1.22, rate: 1.02 });
+      }
+
+      canvas.addEventListener("pointerdown", (evt) => {
+        isDrawing = true;
+        canvas.setPointerCapture(evt.pointerId);
+        scratchAt(evt);
+      });
+      canvas.addEventListener("pointermove", scratchAt);
+      canvas.addEventListener("pointerup", () => {
+        isDrawing = false;
+        checkScratchProgress();
+      });
+      canvas.addEventListener("pointercancel", () => {
+        isDrawing = false;
+      });
+    }
+
+    /* ========================================================================
+       INITIALISIERUNG & EVENT-LISTENER
+       ======================================================================== */
+    function initApp() {
+      // Icons einsetzen
+      document.getElementById("eyebrow-star-l").innerHTML = ICONS.star("#f59e0b", 15);
+      document.getElementById("eyebrow-star-r").innerHTML = ICONS.star("#0d9488", 15);
+      document.getElementById("heading-star-l").innerHTML = ICONS.star("#e11d48", 20);
+      document.getElementById("heading-star-r").innerHTML = ICONS.star("#0284c7", 20);
+      document.getElementById("back-icon").innerHTML = ICONS.arrowLeft(19);
+      document.getElementById("victory-back-icon").innerHTML = ICONS.arrowLeft(19);
+      document.getElementById("check-icon").innerHTML = ICONS.check(20);
+      document.getElementById("hint-icon").innerHTML = ICONS.bulb(18);
+      document.getElementById("padlock-mini-icon").innerHTML = ICONS.lockMini(18);
+      document.getElementById("btn-speak-question").innerHTML = ICONS.speakerOn(24);
+      document.getElementById("btn-audio-toggle").innerHTML = ICONS.speakerOn(22);
+
+      // Bilder laden
+      loadSmartImg(document.getElementById("bg-layer"), ["winter-bg"], "", null, "center");
+      loadSmartImg(document.getElementById("hero-gift"), ["geschenk"], "Geschenk", ICONS.giftFallback);
+      loadSmartImg(document.getElementById("hero-lock"), ["schloss"], "Zahlenschloss", ICONS.lockFallback);
+      loadSmartImg(document.getElementById("group-photo-frame"), CONFIG.groupPhotos, "Gruppenfoto", ICONS.giftFallback, "50% 58%");
+      loadSmartImg(document.getElementById("muffel-sprint"), ["muffel-rennen"], "Muffel rennt", ICONS.muffelFallback);
+      loadSmartImg(document.getElementById("peek-muffel"), ["muffel-gucken"], "Neugieriger Muffel", ICONS.muffelFallback);
+      loadSmartImg(document.getElementById("victory-reindeer"), ["rentier-sieg"], "Jubelndes Rentier", ICONS.reindeerFallback);
+
+      // Team-Karten & Schneefall starten
+      renderStartGrid();
+      initSnowCanvas();
+
+      // Stimmen vorladen (für Safari/Chrome)
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+
+      // Globaler Ton-Button
+      const audioBtn = document.getElementById("btn-audio-toggle");
+      audioBtn.addEventListener("click", () => {
+        audioEnabled = !audioEnabled;
+        audioBtn.classList.toggle("muted", !audioEnabled);
+        audioBtn.innerHTML = audioEnabled ? ICONS.speakerOn(22) : ICONS.speakerOff(22);
+        if (!audioEnabled) stopSpeech();
+      });
+
+      // Vorlese-Button neben der Rätselfrage (funktioniert immer beim expliziten Klick)
+      document.getElementById("btn-speak-question").addEventListener("click", () => {
+        if (isSpeakingQuestion) {
+          stopSpeech();
+          return;
+        }
+        const qText = document.getElementById("riddle-question").textContent;
+        if (!qText) return;
+        setSpeakButtonState(true);
+        speakText(qText, {
+          pitch: 1.06,
+          rate: 0.98,
+          force: true,
+          onEnd: () => setSpeakButtonState(false)
+        });
+      });
+
+      // Antwort-Formular & Hinweis
+      document.getElementById("answer-form").addEventListener("submit", handleAnswerSubmit);
+      document.getElementById("btn-toggle-hint").addEventListener("click", () => {
+        document.getElementById("hint-box").classList.toggle("open");
+      });
+
+      // Zurück-Buttons
+      const goBackToStart = () => {
+        stopSpeech();
+        clearTimeout(peekTimer);
+        document.getElementById("peek-muffel").classList.remove("visible");
+        renderStartGrid();
+        showView("view-start");
+      };
+      document.getElementById("btn-back-start").addEventListener("click", goBackToStart);
+      document.getElementById("btn-victory-back").addEventListener("click", goBackToStart);
+
+      // Easter-Egg Guck-Muffel antippen
+      const peekEl = document.getElementById("peek-muffel");
+      const handlePeekClick = () => {
+        playMuffelBoing();
+        const line = CONFIG.muffelPeekLines[Math.floor(Math.random() * CONFIG.muffelPeekLines.length)];
+        showFeedbackToast("tease", "Muffel schaut zu", line, ["muffel-lachen"], ICONS.muffelFallback);
+        speakText(line, { pitch: 0.76, rate: 0.96 });
+        peekEl.classList.remove("visible");
+      };
+      peekEl.addEventListener("click", handlePeekClick);
+      peekEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") handlePeekClick();
+      });
+
+      // QR-Code-URL-Parameter (?team=antonia-diana oder ?paar=1..4)
+      const params = new URLSearchParams(window.location.search);
+      const teamParam = params.get("team") || params.get("paar");
+      if (teamParam) {
+        const idx = parseInt(teamParam, 10);
+        if (!Number.isNaN(idx) && idx >= 1 && idx <= CONFIG.teams.length) {
+          selectTeam(CONFIG.teams[idx - 1].id, false);
         } else {
-          triggerMuffelSprint();
+          const found = CONFIG.teams.find((t) => t.id === teamParam.toLowerCase());
+          if (found) selectTeam(found.id, false);
         }
       }
     }
 
-    /* ========================================================================
-       INITIALISIERUNG
-       ======================================================================== */
-    window.addEventListener("DOMContentLoaded", () => {
-      // Lichterkette aufbauen
-      const lightsRow = document.getElementById("lights-row");
-      const bulbCount = window.innerWidth < 520 ? 10 : 16;
-      for (let i = 0; i < bulbCount; i++) {
-        const b = document.createElement("span");
-        b.className = `bulb c${(i % 5) + 1}`;
-        lightsRow.appendChild(b);
-      }
-
-      // Statische SVG-Icons einsetzen
-      document.getElementById("eyebrow-star-l").innerHTML = ICONS.star("#f59e0b", 15);
-      document.getElementById("eyebrow-star-r").innerHTML = ICONS.star("#14b8a6", 15);
-      document.getElementById("heading-star-l").innerHTML = ICONS.star("#f43f5e", 20);
-      document.getElementById("heading-star-r").innerHTML = ICONS.star("#0284c7", 20);
-      document.getElementById("back-icon").innerHTML = ICONS.arrowLeft();
-      document.getElementById("check-btn-icon").innerHTML = ICONS.check();
-      document.getElementById("gameover-retry-icon").innerHTML = ICONS.retry();
-      updateAudioIcon();
-
-      // Bilder mit Smart-Loader einbinden
-      initBackgroundImage();
-      mountSmartImg(document.getElementById("hero-gift"), ["geschenk"], "Geschenk", ICONS.gift);
-      mountSmartImg(document.getElementById("hero-lock"), ["schloss"], "Zahlenschloss", ICONS.lock);
-      mountSmartImg(
-        document.getElementById("group-photo-wrap"),
-        CONFIG.groupPhotos,
-        "Gruppenfoto",
-        () => `<div class="svg-fallback">${ICONS.gift()}<span>Gruppenfoto</span></div>`,
-        "object-position: 50% 58%;"
-      );
-      mountSmartImg(document.getElementById("muffel-sprint-media"), ["muffel-rennen"], "Muffel rennt", ICONS.muffel);
-      mountSmartImg(document.getElementById("reindeer-popup-media"), ["rentier-loben"], "Lobendes Rentier", ICONS.reindeer);
-      mountSmartImg(document.getElementById("peeking-muffel-media"), ["muffel-gucken"], "Neugieriger Muffel", ICONS.muffel);
-      mountSmartImg(document.getElementById("gameover-media"), ["muffel-lachen"], "Muffel lacht", ICONS.muffel);
-      mountSmartImg(document.getElementById("victory-media"), ["rentier-sieg"], "Sieges-Rentier", ICONS.reindeer);
-
-      // Startseite rendern & Effekte starten
-      renderStartView();
-      initSnowCanvas();
-      initPeekingMuffel();
-
-      // Events
-      document.getElementById("btn-audio-toggle").addEventListener("click", () => {
-        audioEnabled = !audioEnabled;
-        if (!audioEnabled && "speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
-        updateAudioIcon();
-      });
-
-      document.getElementById("btn-back").addEventListener("click", () => {
-        renderStartView();
-        showView("view-start");
-      });
-
-      document.getElementById("btn-victory-back").addEventListener("click", () => {
-        renderStartView();
-        showView("view-start");
-      });
-
-      document.getElementById("answer-form").addEventListener("submit", handleAnswerSubmit);
-
-      document.getElementById("btn-hint").addEventListener("click", () => {
-        document.getElementById("hint-box").classList.toggle("visible");
-      });
-
-      document.getElementById("btn-gameover-retry").addEventListener("click", () => {
-        if (currentTeamId != null) {
-          updateTeamState(currentTeamId, { step: 0, lives: CONFIG.MAX_LIVES, completed: false });
-          document.getElementById("gameover-overlay").classList.remove("show");
-          const team = CONFIG.teams.find(t => t.id === currentTeamId);
-          renderStartView();
-          if (team) renderQuizView(team);
-        }
-      });
-
-      document.getElementById("btn-copy-code").addEventListener("click", () => {
-        const team = CONFIG.teams.find(t => t.id === currentTeamId);
-        if (!team) return;
-        const tmp = document.createElement("textarea");
-        tmp.value = team.code;
-        document.body.appendChild(tmp);
-        tmp.select();
-        try { document.execCommand("copy"); } catch (e) {}
-        document.body.removeChild(tmp);
-        document.getElementById("copy-feedback").textContent = `Code ${team.code} kopiert!`;
-      });
-
-      // QR-Code-Direkteinstieg (?paar=1..4 oder ?paar=slug)
-      const p = new URLSearchParams(window.location.search).get("paar");
-      if (p) {
-        const found = CONFIG.teams.find(t => String(t.id) === p || t.slug === p.toLowerCase());
-        if (found) openTeam(found.id);
-      }
-    });
+    window.addEventListener("DOMContentLoaded", initApp);
   </script>
 </body>
 </html>
