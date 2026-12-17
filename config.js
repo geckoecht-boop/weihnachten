@@ -39,14 +39,39 @@ window.WEIHNACHTS_CONFIG = {
     "Haha, daneben! Ein Herz weniger!",
     "Nichts da! So leicht knackt ihr das Schloss nicht!",
     "Falsch geraten! Ich schnappe mir gleich die Plätzchen!",
-    "Ohje, das war wohl nix! Versuch es nochmal!"
+    "Ohje, das war wohl nix! Versuch es nochmal!",
+    "Hihihi, voll vorbei! Die Geschenke gehören bald mir!",
+    "Autsch, das war leider kalt wie ein Schneemann!",
+    "War das geraten oder einfach mutig? Jedenfalls falsch!",
+    "Nope! Der Muffel lacht sich gerade ins Fäustchen!",
+    "Oh Mann, da hat wohl der Glühwein mitgeraten!",
+    "Knapp daneben ist auch vorbei! Ein Herz ist futsch!",
+    "Tja, Pech gehabt! Ich verstecke schon mal die Schleifen!",
+    "Das war wohl ein Satz mit X, das war wohl nix!",
+    "Hahaha! Mein Zahlenschloss bleibt schön fest zu!",
+    "Sicher, dass ihr nicht lieber nochmal überlegen wollt?",
+    "Falsch! Dafür esse ich jetzt heimlich einen Lebkuchen!",
+    "Upsi! Da hat sich der Fehlerteufel eingeschlichen!",
+    "Nix da! So einfach rücke ich den Code nicht raus!",
+    "Ohje, noch so ein Patzer und Weihnachten fällt in den Schnee!"
   ],
 
   // Sprüche vom Guck-Muffel, wenn man ihn am Bildschirmrand antippt:
   muffelPeekLines: [
     "Psst! Ich sehe genau, dass ihr grübelt!",
     "Hihi! Braucht ihr etwa einen Tipp?",
-    "Ich passe gut auf eure Geschenke auf!"
+    "Ich passe gut auf eure Geschenke auf!",
+    "Hey! Nicht kitzeln, ich bin im geheimen Einsatz!",
+    "Na, rauchen schon die Köpfe?",
+    "Keine Sorge, ich schaue nur mal, ob ihr schummelt!",
+    "Pssst! Habt ihr irgendwo Zimtsterne versteckt?",
+    "Erwischt! Aber meinen Geheimcode verrate ich trotzdem nicht!",
+    "Ihr denkt ja ganz schön lange nach, hihi!",
+    "Finger weg vom Muffel! Löst lieber euer Rätsel!",
+    "Ich wette um drei Vanillekipferl, dass ihr das nicht wisst!",
+    "Buh! Na, hab ich euch erschreckt?",
+    "Also ich wüsste die Antwort ja... aber ich sag nichts!",
+    "Hallo da draußen! Macht mal hinne, mir wird kalt!"
   ],
 
   // Lob-Sprüche vom Rentier bei einer richtigen Antwort:
@@ -54,7 +79,21 @@ window.WEIHNACHTS_CONFIG = {
     "Fantastisch! Genau richtig gelöst!",
     "Spitze gemacht! Weiter so!",
     "Wunderbar! Ihr seid echte Weihnachtshelden!",
-    "Volltreffer! Auf zum nächsten Rätsel!"
+    "Volltreffer! Auf zum nächsten Rätsel!",
+    "Mega stark! Da glüht meine rote Nase vor Freude!",
+    "Bravo! Das war absolut goldrichtig!",
+    "Juhu! Dem Muffel vergeht gerade das Lachen!",
+    "Hammer! Ihr seid ja richtige Rätselprofis!",
+    "Perfekt! Ein großer Schritt Richtung Geschenkbox!",
+    "Klasse! Das ging ja schneller als der Weihnachtsschlitten!",
+    "Genial gelöst! Dafür gibt es einen imaginären Zimtstern!",
+    "Wow, ihr habt es echt drauf! Weiter geht's!",
+    "Bärenstark! Selbst der Weihnachtsmann applaudiert!",
+    "Richtig! Das Zahlenschloss zittert schon vor euch!",
+    "Super gemacht! Ihr lasst euch vom Muffel nicht aufhalten!",
+    "Weltklasse! Ihr seid kaum noch zu stoppen!",
+    "Bingo! Genau das war die richtige Antwort!",
+    "Sensationell! Ihr rockt das Weihnachtsfest!"
   ],
 
   // ==========================================================================
