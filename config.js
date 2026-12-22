@@ -113,7 +113,7 @@ window.WEIHNACHTS_CONFIG = {
       color: "#e11d48",
 
       // >>> HIER DEN ECHTEN ZAHLENSCHLOSS-CODE EINTRAGEN <<<
-      code: "4812",
+      code: "482",
 
       // Anzahl der zufällig gezogenen Rätsel für dieses Team:
       anzahlRaetsel: 5,
@@ -175,7 +175,7 @@ window.WEIHNACHTS_CONFIG = {
       color: "#0d9488",
 
       // >>> HIER DEN ECHTEN ZAHLENSCHLOSS-CODE EINTRAGEN <<<
-      code: "7394",
+      code: "739",
 
       anzahlRaetsel: 5,
       raetsel: [
@@ -233,7 +233,7 @@ window.WEIHNACHTS_CONFIG = {
       color: "#f59e0b",
 
       // >>> HIER DEN ECHTEN ZAHLENSCHLOSS-CODE EINTRAGEN <<<
-      code: "2059",
+      code: "256",
 
       anzahlRaetsel: 5,
       raetsel: [
@@ -291,7 +291,7 @@ window.WEIHNACHTS_CONFIG = {
       color: "#7c3aed",
 
       // >>> HIER DEN ECHTEN ZAHLENSCHLOSS-CODE EINTRAGEN <<<
-      code: "6183",
+      code: "914",
 
       anzahlRaetsel: 5,
       raetsel: [
