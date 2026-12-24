@@ -99,9 +99,11 @@ window.WEIHNACHTS_CONFIG = {
   // ==========================================================================
   // DIE 4 TEAMS (HIER SPÄTER EURE ECHTEN CODES & RÄTSEL EINTRAGEN)
   // ==========================================================================
+  // DIE 4 TEAMS MIT DEN FERTIGEN ZAHLENSCHLOSS-CODES & JE 8 RÄTSELN
+  // ==========================================================================
   teams: [
     // ------------------------------------------------------------------------
-    // TEAM 1: ANTONIA & DIANA
+    // TEAM 1: ANTONIA & DIANA (Bild 1: Schneemann)
     // ------------------------------------------------------------------------
     {
       id: "antonia-diana",
@@ -112,58 +114,77 @@ window.WEIHNACHTS_CONFIG = {
       photoPosition: "50% 85%",
       color: "#e11d48",
 
-      // >>> HIER DEN ECHTEN ZAHLENSCHLOSS-CODE EINTRAGEN <<<
+      // Echter Zahlenschloss-Code:
       code: "482",
 
-      // Anzahl der zufällig gezogenen Rätsel für dieses Team:
+      // Anzahl der zufällig gezogenen Rätsel pro Durchgang:
       anzahlRaetsel: 5,
 
-      // Rätsel-Pool (Beispiel mit 7 Rätseln – davon werden 5 zufällig gewählt):
       raetsel: [
         {
-          frage: "Beispiel-Rätsel 1 (Auswahl) für Antonia & Diana: Welche Antwort stimmt?",
-          optionen: ["Schneemann", "demo", "Glühwein", "Zimt"],
-          richtigeAntwort: "demo",
-          hinweis: "Tipp: Wähle einfach demo aus."
-        },
-        {
-          frage: "Beispiel-Rätsel 2 (Freitext) für Antonia & Diana: Gib das Testwort ein.",
-          richtigeAntwort: ["demo", "test"],
-          hinweis: "Das gesuchte Wort ist demo."
-        },
-        {
-          frage: "Beispiel-Rätsel 3 (Auswahl ohne Hinweis): Was schmückt man an Weihnachten?",
-          optionen: ["Einen Kaktus", "Den Weihnachtsbaum", "Eine Straßenlaterne", "Den Rasenmäher"],
-          richtigeAntwort: "Den Weihnachtsbaum",
-          hinweis: "" // Leer = kein Hinweis-Button wird angezeigt
-        },
-        {
-          frage: "Beispiel-Rätsel 4 (Freitext ohne Hinweis): Tippe noch einmal das Testwort ein.",
-          richtigeAntwort: "demo"
-          // Wenn "hinweis" ganz fehlt, wird ebenfalls kein Hinweis-Button angezeigt
-        },
-        {
-          frage: "Beispiel-Rätsel 5 (Auswahl): Welche Farbe hat Rudolfs Nase?",
-          optionen: ["Blau", "Grün", "Rot", "Gelb"],
-          richtigeAntwort: "Rot",
+          frage: "Schaut auf den Schneemann: In welche Richtung zeigt seine Möhrennase und auf welcher Seite hängen die Enden seines Schals (von euch aus gesehen)?",
+          optionen: [
+            "Nase nach rechts, Schal nach links",
+            "Nase nach links, Schal nach rechts",
+            "Beide zeigen nach links",
+            "Beide zeigen nach rechts"
+          ],
+          richtigeAntwort: "Nase nach links, Schal nach rechts",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 6 (Auswahl – Zusatz für Zufalls-Pool): Womit fährt der Weihnachtsmann?",
-          optionen: ["Schlitten", "Tretroller", "U-Boot", "Traktor"],
-          richtigeAntwort: "Schlitten",
+          frage: "Welche Aussage über den Schneemann stimmt wirklich?",
+          optionen: [
+            "Er besteht aus 3 Kugeln und trägt einen Zylinder.",
+            "Er besteht aus 2 Kugeln und hat 3 Bauchknöpfe.",
+            "Er besteht aus 2 Kugeln und hat keine Arme.",
+            "Er hat 2 Zweige als Arme und keinen Schal."
+          ],
+          richtigeAntwort: "Er besteht aus 2 Kugeln und hat keine Arme.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 7 (Freitext – Zusatz für Zufalls-Pool): Welches Wort öffnet diesen Test?",
-          richtigeAntwort: "demo",
-          hinweis: "Es ist wieder demo."
+          frage: "Welche Farbe hat die Umrandung von Mütze und Schal – und wie unterscheiden sich die beiden braunen Zäune?",
+          optionen: [
+            "Blau umrandet; der rechte Zaun ist größer als der linke.",
+            "Schwarz umrandet; der linke Zaun ist größer als der rechte.",
+            "Blau umrandet; beide Zäune sind gleich groß.",
+            "Braun umrandet; der rechte Zaun hat mehr Pfosten."
+          ],
+          richtigeAntwort: "Blau umrandet; der rechte Zaun ist größer als der linke.",
+          hinweis: ""
+        },
+        {
+          frage: "Rechnet Schritt für Schritt mit dem Bild:\nZählt alle braunen Holzlatten beider Zäune zusammen (alle Pfosten und Querbalken). Nehmt diese Zahl mal die Anzahl der schwarzen Bauchknöpfe. Zieht am Ende die Anzahl der Schneekugeln ab. Was kommt heraus?",
+          optionen: ["10", "13", "14", "21"],
+          richtigeAntwort: "14",
+          hinweis: "Es sind insgesamt 8 Holzlatten, 2 Bauchknöpfe und 2 Schneekugeln. Rechnet: 8 mal 2, und zieht davon 2 ab."
+        },
+        {
+          frage: "Welches Wort entsteht? Zählt im Bild nach und nehmt aus jedem Wort den Buchstaben an dieser Stelle (Beispiel: Bei der Anzahl 2 nehmt ihr den 2. Buchstaben):\n1. Aus KNOPF: Anzahl der Bommel auf der Mütze\n2. Aus SCHNEEMANN: Anzahl aller braunen Holzlatten beider Zäune (Pfosten + Querbalken)\n3. Aus BLAU: Anzahl der schwarzen Bauchknöpfe\n4. Aus WINTER: Anzahl der Holzlatten von nur einem Zaun",
+          richtigeAntwort: ["kalt"],
+          hinweis: "Nehmt genau diese Buchstaben: den 1. von KNOPF, den 8. von SCHNEEMANN, den 2. von BLAU und den 4. von WINTER. Schreibt sie hintereinander als ein Wort."
+        },
+        {
+          frage: "Rechnet Schritt für Schritt mit dem Bild:\n1. Zählt alle Stellen, an denen sich zwei braune Zaunlatten überkreuzen, und nehmt diese Zahl mal die Anzahl der Schneekugeln.\n2. Zählt die viereckigen Fenster dazu, die in der Mitte beider Zäune komplett von Holz umrahmt sind.\n3. Zählt am Ende noch die Anzahl der Schneemann-Arme mal 10 dazu.\nWelche Zahl kommt heraus?",
+          richtigeAntwort: ["18", "achtzehn"],
+          hinweis: "Es gibt 8 Kreuzungspunkte, 2 Schneekugeln, 2 umrahmte Vierecke in den Zäunen und 0 Arme. Rechnet: 8 mal 2, plus 2, plus 0."
+        },
+        {
+          frage: "Bildet eine 4-stellige Zahl (alle 4 Ziffern einfach hintereinander schreiben):\n1. Ziffer: Anzahl der Augen plus Anzahl der Bauchknöpfe\n2. Ziffer: Wie viele Buchstaben hat die Farbe der Nase?\n3. Ziffer: Wie viele dieser 4 Dinge fehlen auf dem Bild: Arme, Zylinder, Besen, Knöpfe?\n4. Ziffer: Anzahl aller senkrechten Zaunpfosten plus Anzahl der Bommel auf der Mütze",
+          richtigeAntwort: ["4635"],
+          hinweis: "1. Ziffer: 2 Augen + 2 Knöpfe. 2. Ziffer: Zählt die Buchstaben von ORANGE. 3. Ziffer: Nur die Knöpfe sind da, 3 Dinge fehlen. 4. Ziffer: 4 senkrechte Pfosten + 1 Bommel."
+        },
+        {
+          frage: "Links und rechts vom Schneemann steht zweimal das gleiche Ding aus Holz (4 Buchstaben, Einzahl).\nGebt jedem Buchstaben dieses Wortes seine Zahl im Alphabet (A=1, B=2, C=3 ... bis Z=26) und zählt alle 4 Zahlen zusammen.\nZieht danach die Gesamtanzahl aller braunen Holzlatten (Pfosten + Querbalken beider Zäune) ab. Welche Zahl kommt heraus?",
+          richtigeAntwort: ["54", "vierundfünfzig"],
+          hinweis: "Das Wort heißt ZAUN (Z=26, A=1, U=21, N=14) und es gibt insgesamt 8 Holzlatten. Rechnet: 26 + 1 + 21 + 14, und zieht davon 8 ab."
         }
       ]
     },
 
     // ------------------------------------------------------------------------
-    // TEAM 2: VERO & SVEN
+    // TEAM 2: VERO & SVEN (Bild 3: Schlitten & „Frohe Weihnacht“)
     // ------------------------------------------------------------------------
     {
       id: "vero-sven",
@@ -174,54 +195,75 @@ window.WEIHNACHTS_CONFIG = {
       photoPosition: "50% 100%",
       color: "#0d9488",
 
-      // >>> HIER DEN ECHTEN ZAHLENSCHLOSS-CODE EINTRAGEN <<<
+      // Echter Zahlenschloss-Code:
       code: "739",
 
       anzahlRaetsel: 5,
       raetsel: [
         {
-          frage: "Beispiel-Rätsel 1 (Auswahl) für Vero & Sven: Welche Antwort stimmt?",
-          optionen: ["Lebkuchen", "demo", "Schneeball", "Kerze"],
-          richtigeAntwort: "demo",
-          hinweis: "Tipp: Wähle demo aus."
-        },
-        {
-          frage: "Beispiel-Rätsel 2 (Freitext) für Vero & Sven: Gib das Testwort ein.",
-          richtigeAntwort: ["demo", "test"],
-          hinweis: "Das gesuchte Wort ist demo."
-        },
-        {
-          frage: "Beispiel-Rätsel 3 (Auswahl ohne Hinweis): Was fällt im Winter vom Himmel?",
-          optionen: ["Konfetti", "Schnee", "Sand", "Popcorn"],
-          richtigeAntwort: "Schnee",
+          frage: "Lest die Schrift oben am Himmel Buchstabe für Buchstabe: Was steht dort genau?",
+          optionen: [
+            "Frohe Weihnachten",
+            "Frohe Weihnachten!",
+            "Frohe Weihnacht",
+            "Schöne Weihnacht"
+          ],
+          richtigeAntwort: "Frohe Weihnacht",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 4 (Freitext ohne Hinweis): Tippe noch einmal das Testwort ein.",
-          richtigeAntwort: "demo"
-        },
-        {
-          frage: "Beispiel-Rätsel 5 (Auswahl): Was liegt an Heiligabend unter dem Baum?",
-          optionen: ["Geschenke", "Schulaufgaben", "Steuererklärungen", "Badehosen"],
-          richtigeAntwort: "Geschenke",
+          frage: "Schaut auf den orangefarbenen Schlitten: In welche Richtung zeigen seine gebogenen Kufen – und was liegt auf ihm?",
+          optionen: [
+            "Nach links; der Schlitten ist leer.",
+            "Nach rechts; es liegen 2 Geschenke darauf.",
+            "Nach links; es sitzt ein Rentier darauf.",
+            "Nach rechts; der Schlitten ist leer."
+          ],
+          richtigeAntwort: "Nach links; der Schlitten ist leer.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 6 (Auswahl – Zusatz für Zufalls-Pool): Wann ist Heiligabend?",
-          optionen: ["24. Dezember", "1. Mai", "31. Oktober", "14. Februar"],
-          richtigeAntwort: "24. Dezember",
+          frage: "Wie viele Tannenbäume stehen auf dem Bild – und wo ist der mittlere Baum?",
+          optionen: [
+            "2 Bäume; dazwischen steht nur der Schlitten.",
+            "4 Bäume; zwei stehen hinter der Schrift.",
+            "3 Bäume; der mittlere steht komplett vor dem Schlitten.",
+            "3 Bäume; der mittlere steht hinter dem Schlitten."
+          ],
+          richtigeAntwort: "3 Bäume; der mittlere steht hinter dem Schlitten.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 7 (Freitext – Zusatz für Zufalls-Pool): Welches Wort öffnet diesen Test?",
-          richtigeAntwort: "demo",
-          hinweis: "Es ist wieder demo."
+          frage: "Rechnet Schritt für Schritt mit dem Bild:\nZählt alle Buchstaben der Schrift am Himmel zusammen (ohne Leerzeichen). Nehmt diese Zahl mal die Anzahl der Tannenbäume. Zieht am Ende die Anzahl der Buchstaben des oberen Wortes ab. Was kommt heraus?",
+          optionen: ["23", "37", "39", "43"],
+          richtigeAntwort: "37",
+          hinweis: "„Frohe Weihnacht“ hat 14 Buchstaben, es gibt 3 Bäume und „Frohe“ hat 5 Buchstaben. Rechnet: 14 mal 3, und zieht davon 5 ab."
+        },
+        {
+          frage: "Welches Wort entsteht? Zählt im Bild nach und nehmt aus jedem Wort den Buchstaben an dieser Stelle (Beispiel: Bei der Anzahl 2 nehmt ihr den 2. Buchstaben):\n1. Aus FROHE: Anzahl der Schlitten im Bild\n2. Aus RENTIER: Anzahl der Wörter oben am Himmel\n3. Aus EISBERG: Anzahl der Tannenbäume im Bild\n4. Aus WEIHNACHTSMANN: Anzahl der Buchstaben des unteren Wortes am Himmel",
+          richtigeAntwort: ["fest"],
+          hinweis: "Nehmt genau diese Buchstaben: den 1. von FROHE, den 2. von RENTIER, den 3. von EISBERG und den 9. von WEIHNACHTSMANN (am Himmel steht „Weihnacht“ mit 9 Buchstaben). Schreibt sie hintereinander als ein Wort."
+        },
+        {
+          frage: "Bildet eine 4-stellige Zahl (alle 4 Ziffern einfach hintereinander schreiben):\n1. Ziffer: Anzahl der Buchstaben des oberen Wortes am Himmel\n2. Ziffer: Anzahl der Buchstaben des unteren Wortes am Himmel\n3. Ziffer: Anzahl der Tannenbäume plus Anzahl der Schlitten\n4. Ziffer: Wie viele dieser 5 Dinge sind im Bild zu sehen: Schlitten, Vollmond, Baumstämme, Schneemann, Schriftzug?",
+          richtigeAntwort: ["5943"],
+          hinweis: "1. Ziffer: Buchstaben von FROHE (5). 2. Ziffer: Buchstaben von WEIHNACHT (9). 3. Ziffer: 3 Bäume + 1 Schlitten. 4. Ziffer: Nur Schlitten, Baumstämme und Schriftzug sind da (also 3)."
+        },
+        {
+          frage: "Nehmt das obere Wort am Himmel (5 Buchstaben).\nGebt jedem Buchstaben dieses Wortes seine Zahl im Alphabet (A=1, B=2, C=3 ... bis Z=26) und zählt alle 5 Zahlen zusammen.\nRechnet dann: Anzahl der Tannenbäume mal Buchstabenanzahl des unteren Wortes – und zieht dieses Ergebnis davon ab. Welche Zahl kommt heraus?",
+          richtigeAntwort: ["25", "fünfundzwanzig"],
+          hinweis: "Das obere Wort ist FROHE (F=6, R=18, O=15, H=8, E=5), es gibt 3 Bäume und WEIHNACHT hat 9 Buchstaben. Rechnet: 6 + 18 + 15 + 8 + 5, und zieht davon 27 (3 mal 9) ab."
+        },
+        {
+          frage: "Rechnet Schritt für Schritt mit dem Bild:\n1. Auf den Schlitten kommen 8 Geschenke für jeden Tannenbaum im Bild.\n2. Dazu kommen 4 Geschenke für jeden Buchstaben des oberen Wortes am Himmel.\n3. Zieht davon 3 Geschenke für jedes Wort am Himmel ab – und 10 Geschenke für jeden Stern am Himmel.\nWie viele Geschenke bleiben auf dem Schlitten?",
+          richtigeAntwort: ["38", "achtunddreißig"],
+          hinweis: "Es gibt 3 Bäume (3 mal 8 = 24), 5 Buchstaben in FROHE (5 mal 4 = 20), 2 Wörter am Himmel (2 mal 3 = 6) und 0 Sterne. Rechnet: 24 + 20, minus 6, minus 0."
         }
       ]
     },
 
     // ------------------------------------------------------------------------
-    // TEAM 3: DIDI & NATALIE
+    // TEAM 3: DIDI & NATALIE (Bild 2: Tannenbäume bei Vollmond)
     // ------------------------------------------------------------------------
     {
       id: "didi-natalie",
@@ -232,54 +274,75 @@ window.WEIHNACHTS_CONFIG = {
       photoPosition: "50% 60%",
       color: "#f59e0b",
 
-      // >>> HIER DEN ECHTEN ZAHLENSCHLOSS-CODE EINTRAGEN <<<
+      // Echter Zahlenschloss-Code:
       code: "256",
 
       anzahlRaetsel: 5,
       raetsel: [
         {
-          frage: "Beispiel-Rätsel 1 (Auswahl) für Didi & Natalie: Welche Antwort stimmt?",
-          optionen: ["Tannenzapfen", "demo", "Stern", "Zuckerstange"],
-          richtigeAntwort: "demo",
-          hinweis: "Tipp: Wähle demo aus."
-        },
-        {
-          frage: "Beispiel-Rätsel 2 (Freitext) für Didi & Natalie: Gib das Testwort ein.",
-          richtigeAntwort: ["demo", "test"],
-          hinweis: "Das gesuchte Wort ist demo."
-        },
-        {
-          frage: "Beispiel-Rätsel 3 (Auswahl ohne Hinweis): Wie viele Kerzen hat ein klassischer Adventskranz?",
-          optionen: ["2", "4", "6", "12"],
-          richtigeAntwort: "4",
+          frage: "Vergleicht die 3 Tannenbäume nach ihrer Höhe: Welcher ist am größten und welcher am kleinsten?",
+          optionen: [
+            "Der mittlere ist am größten, der linke am kleinsten.",
+            "Der rechte ist am größten, der mittlere am kleinsten.",
+            "Der linke ist am größten, der rechte am kleinsten.",
+            "Alle drei Bäume sind gleich groß."
+          ],
+          richtigeAntwort: "Der rechte ist am größten, der mittlere am kleinsten.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 4 (Freitext ohne Hinweis): Tippe noch einmal das Testwort ein.",
-          richtigeAntwort: "demo"
-        },
-        {
-          frage: "Beispiel-Rätsel 5 (Auswahl): Welches Gewürz gehört typisch in Plätzchen?",
-          optionen: ["Zimt", "Knoblauch", "Curry", "Pfeffer"],
-          richtigeAntwort: "Zimt",
+          frage: "Wo führen die Fußspuren geradeaus nach hinten in den dunklen Hintergrund?",
+          optionen: [
+            "Zwischen dem linken und dem mittleren Baum.",
+            "Links am linken Baum vorbei.",
+            "Rechts am rechten Baum vorbei.",
+            "Zwischen dem mittleren und dem rechten Baum."
+          ],
+          richtigeAntwort: "Zwischen dem mittleren und dem rechten Baum.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 6 (Auswahl – Zusatz für Zufalls-Pool): Welches Tier zieht den Schlitten?",
-          optionen: ["Rentier", "Känguru", "Pinguin", "Kamel"],
-          richtigeAntwort: "Rentier",
+          frage: "Schaut auf den Himmel und die Bäume: Welche Aussage stimmt wirklich?",
+          optionen: [
+            "Ein gelber Vollmond und keine Sterne am Himmel.",
+            "Eine Mondsichel und drei Sterne am Himmel.",
+            "Ein Vollmond und rote Kerzen auf den Bäumen.",
+            "Schneeflocken am Himmel und Geschenke unter den Bäumen."
+          ],
+          richtigeAntwort: "Ein gelber Vollmond und keine Sterne am Himmel.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 7 (Freitext – Zusatz für Zufalls-Pool): Welches Wort öffnet diesen Test?",
-          richtigeAntwort: "demo",
-          hinweis: "Es ist wieder demo."
+          frage: "Rechnet Schritt für Schritt mit dem Bild:\nNehmt die Anzahl der Tannenbäume mal die Anzahl der Buchstaben des Wortes MOND. Zählt danach die Anzahl der Baumstämme dazu. Zieht am Ende die Anzahl der Sterne am Himmel mal 5 ab. Was kommt heraus?",
+          optionen: ["10", "15", "16", "20"],
+          richtigeAntwort: "15",
+          hinweis: "Es sind 3 Bäume, MOND hat 4 Buchstaben, es gibt 3 Stämme und 0 Sterne. Rechnet: 3 mal 4, plus 3, minus 0."
+        },
+        {
+          frage: "Welches Wort entsteht? Zählt im Bild nach und nehmt aus jedem Wort den Buchstaben an dieser Stelle (Beispiel: Bei der Anzahl 2 nehmt ihr den 2. Buchstaben):\n1. Aus WINTER: Anzahl der Monde am Himmel\n2. Aus TANNE: An welcher Stelle (von links gezählt) steht der kleinste Baum?\n3. Aus GELB: Anzahl der Tannenbäume im Bild\n4. Aus MOND: Anzahl der Tannenbäume plus Anzahl der Monde",
+          richtigeAntwort: ["wald"],
+          hinweis: "Nehmt genau diese Buchstaben: den 1. von WINTER, den 2. von TANNE, den 3. von GELB und den 4. von MOND. Schreibt sie hintereinander als ein Wort."
+        },
+        {
+          frage: "Bildet eine 4-stellige Zahl (alle 4 Ziffern einfach hintereinander schreiben):\n1. Ziffer: Anzahl der Tannenbäume plus Anzahl der Monde\n2. Ziffer: An welcher Stelle (von links gezählt) steht der höchste Baum?\n3. Ziffer: Wie viele dieser 5 Dinge sind im Bild zu sehen: Vollmond, Schneemann, Sterne, Fußspuren, Häuser?\n4. Ziffer: Anzahl aller Baumstämme mal die Anzahl der Bäume links von der Fußspur-Lücke",
+          richtigeAntwort: ["4326"],
+          hinweis: "1. Ziffer: 3 Bäume + 1 Mond. 2. Ziffer: Der höchste Baum ist der 3. von links. 3. Ziffer: Nur Vollmond und Fußspuren sind zu sehen (also 2). 4. Ziffer: 3 Baumstämme mal 2 linke Bäume."
+        },
+        {
+          frage: "Oben am Nachthimmel leuchtet ein gelber Himmelskörper (4 Buchstaben).\nGebt jedem Buchstaben dieses Wortes seine Zahl im Alphabet (A=1, B=2, C=3 ... bis Z=26) und zählt alle 4 Zahlen zusammen.\nRechnet dann: Anzahl der Bäume mal Anzahl der Baumstämme – und zieht dieses Ergebnis davon ab. Welche Zahl kommt heraus?",
+          richtigeAntwort: ["37", "siebenunddreißig"],
+          hinweis: "Das Wort heißt MOND (M=13, O=15, N=14, D=4) und es gibt 3 Bäume mit 3 Stämmen. Rechnet: 13 + 15 + 14 + 4, und zieht davon 9 (3 mal 3) ab."
+        },
+        {
+          frage: "Rechnet Schritt für Schritt mit dem Bild:\n1. Unter jeden Baum links von der Fußspur-Lücke kommen 7 Geschenke, unter jeden Baum rechts davon 9 Geschenke. Zählt alle Geschenke zusammen.\n2. Verdoppelt diese Gesamtzahl (mal 2).\n3. Zieht am Ende für jeden Baumstamm im Bild 2 Geschenke wieder ab.\nWie viele Geschenke bleiben übrig?",
+          richtigeAntwort: ["40", "vierzig"],
+          hinweis: "Links stehen 2 Bäume (2 mal 7 = 14) und rechts 1 Baum (9), zusammen also 23 Geschenke. Rechnet: 23 mal 2, und zieht davon 6 (3 Stämme mal 2) ab."
         }
       ]
     },
 
     // ------------------------------------------------------------------------
-    // TEAM 4: LAURA & YANNICK + LU
+    // TEAM 4: LAURA & YANNICK + LU (Bild 4: Rentier am kahlen Baum)
     // ------------------------------------------------------------------------
     {
       id: "laura-yannick-lu",
@@ -290,48 +353,69 @@ window.WEIHNACHTS_CONFIG = {
       photoPosition: "50% 15%",
       color: "#7c3aed",
 
-      // >>> HIER DEN ECHTEN ZAHLENSCHLOSS-CODE EINTRAGEN <<<
+      // Echter Zahlenschloss-Code:
       code: "914",
 
       anzahlRaetsel: 5,
       raetsel: [
         {
-          frage: "Beispiel-Rätsel 1 (Auswahl) für Laura & Yannick + Lu: Welche Antwort stimmt?",
-          optionen: ["Christkind", "demo", "Schlitten", "Glocke"],
-          richtigeAntwort: "demo",
-          hinweis: "Tipp: Wähle demo aus."
-        },
-        {
-          frage: "Beispiel-Rätsel 2 (Freitext) für Laura & Yannick + Lu: Gib das Testwort ein.",
-          richtigeAntwort: ["demo", "test"],
-          hinweis: "Das gesuchte Wort ist demo."
-        },
-        {
-          frage: "Beispiel-Rätsel 3 (Auswahl ohne Hinweis): Wie viele Türchen hat ein Adventskalender?",
-          optionen: ["10", "24", "31", "50"],
-          richtigeAntwort: "24",
+          frage: "Schaut auf das Tier mit Geweih: Auf welcher Seite steht es, wohin schaut es und welche Farbe hat seine Nase?",
+          optionen: [
+            "Rechts im Bild, es schaut nach links, Nase ist rot.",
+            "Links im Bild, es schaut nach rechts, Nase ist schwarz.",
+            "Rechts im Bild, es schaut nach rechts, Nase ist braun.",
+            "Rechts im Bild, es schaut nach links, Nase ist schwarz."
+          ],
+          richtigeAntwort: "Rechts im Bild, es schaut nach links, Nase ist schwarz.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 4 (Freitext ohne Hinweis): Tippe noch einmal das Testwort ein.",
-          richtigeAntwort: "demo"
-        },
-        {
-          frage: "Beispiel-Rätsel 5 (Auswahl): Was baut man gerne im Schnee?",
-          optionen: ["Sandburg", "Schneemann", "Lagerfeuer", "Hängematte"],
-          richtigeAntwort: "Schneemann",
+          frage: "Welche Aussage über Baum, Boden und Himmel stimmt wirklich?",
+          optionen: [
+            "Grüner Tannenbaum, weißer Schnee, blauer Sternenhimmel.",
+            "Kahler Baum ohne Blätter, grüner Boden, lila-oranger Himmel.",
+            "Bunte Herbstblätter, brauner Boden, gelber Vollmond.",
+            "Baum mit roten Kugeln, grüner Boden, hellblauer Himmel."
+          ],
+          richtigeAntwort: "Kahler Baum ohne Blätter, grüner Boden, lila-oranger Himmel.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 6 (Auswahl – Zusatz für Zufalls-Pool): Was trinkt man warm auf dem Weihnachtsmarkt?",
-          optionen: ["Kinderpunsch", "Eiskaffee", "Limo mit Eis", "Milchshake"],
-          richtigeAntwort: "Kinderpunsch",
+          frage: "Was ist auf dem Bild wirklich zu sehen?",
+          optionen: [
+            "Ein rotes Halsband am Tier und ein Schlitten.",
+            "Weiße Schneeflocken und drei kleine Vögel.",
+            "Dunkle Spuren auf dem Boden und ein kahler Baum.",
+            "Zwei Bäume links und ein kleiner Teich."
+          ],
+          richtigeAntwort: "Dunkle Spuren auf dem Boden und ein kahler Baum.",
           hinweis: ""
         },
         {
-          frage: "Beispiel-Rätsel 7 (Freitext – Zusatz für Zufalls-Pool): Welches Wort öffnet diesen Test?",
-          richtigeAntwort: "demo",
-          hinweis: "Es ist wieder demo."
+          frage: "Rechnet Schritt für Schritt mit dem Bild:\nZählt die Anzahl der Beine und der Geweihstangen des Tieres zusammen. Nehmt dieses Ergebnis mal die Buchstabenanzahl des Wortes BAUM. Zieht danach die Anzahl der Bäume im Bild ab und zählt am Ende die Anzahl der Blätter am Baum mal 7 dazu. Was kommt heraus?",
+          optionen: ["17", "20", "23", "30"],
+          richtigeAntwort: "23",
+          hinweis: "Das Tier hat 4 Beine und 2 Geweihstangen (zusammen 6), BAUM hat 4 Buchstaben, es gibt 1 Baum und 0 Blätter. Rechnet: 6 mal 4, minus 1, plus 0."
+        },
+        {
+          frage: "Welches Wort entsteht? Zählt im Bild nach und nehmt aus jedem Wort den Buchstaben an dieser Stelle (Beispiel: Bei der Anzahl 2 nehmt ihr den 2. Buchstaben):\n1. Aus BODEN: Anzahl der Bäume im Bild\n2. Aus LILA: Anzahl der Beine des Tieres\n3. Aus HUF: Anzahl der Geweihstangen auf dem Kopf des Tieres\n4. Aus STAMM: Anzahl der Beine plus Anzahl der Tiere im Bild",
+          richtigeAntwort: ["baum"],
+          hinweis: "Nehmt genau diese Buchstaben: den 1. von BODEN, den 4. von LILA, den 2. von HUF und den 5. von STAMM. Schreibt sie hintereinander als ein Wort."
+        },
+        {
+          frage: "Bildet eine 4-stellige Zahl (alle 4 Ziffern einfach hintereinander schreiben):\n1. Ziffer: Anzahl der Beine des Tieres plus Anzahl der Bäume im Bild\n2. Ziffer: Wie viele Buchstaben hat die Farbe der Nase des Tieres?\n3. Ziffer: Wie viele dieser 5 Dinge fehlen auf dem Bild: Schneeflocken, Blätter, Geweih, Sterne, Schlitten?\n4. Ziffer: Anzahl der Geweihstangen plus Anzahl der sichtbaren Augen des Tieres",
+          richtigeAntwort: ["5743"],
+          hinweis: "1. Ziffer: 4 Beine + 1 Baum. 2. Ziffer: Zählt die Buchstaben von SCHWARZ. 3. Ziffer: Nur das Geweih ist da, 4 Dinge fehlen. 4. Ziffer: 2 Geweihstangen + 1 sichtbares Auge."
+        },
+        {
+          frage: "Wie heißt der Kopfschmuck auf dem Kopf des Tieres (6 Buchstaben, fängt mit G an)?\nGebt jedem Buchstaben dieses Wortes seine Zahl im Alphabet (A=1, B=2, C=3 ... bis Z=26) und zählt alle 6 Zahlen zusammen.\nRechnet dann: Anzahl der Beine mal Anzahl der Geweihstangen – und zieht dieses Ergebnis davon ab. Welche Zahl kommt heraus?",
+          richtigeAntwort: ["49", "neunundvierzig"],
+          hinweis: "Das Wort heißt GEWEIH (G=7, E=5, W=23, E=5, I=9, H=8), das Tier hat 4 Beine und 2 Geweihstangen. Rechnet: 7 + 5 + 23 + 5 + 9 + 8, und zieht davon 8 (4 mal 2) ab."
+        },
+        {
+          frage: "Rechnet Schritt für Schritt mit dem Bild:\n1. An den Baum kommen 9 Kugeln für jedes Bein des Tieres und 6 Kugeln für jede Geweihstange.\n2. Dazu kommen noch 3 Schleifen.\n3. Zieht davon 4 Schmuckstücke für jeden Baum im Bild ab – und 10 für jede Schneeflocke im Bild.\nWie viele Schmuckstücke bleiben am Baum?",
+          richtigeAntwort: ["47", "siebenundvierzig"],
+          hinweis: "Das Tier hat 4 Beine (4 mal 9 = 36) und 2 Geweihstangen (2 mal 6 = 12), dazu kommen 3 Schleifen, es gibt 1 Baum (1 mal 4 = 4) und 0 Schneeflocken. Rechnet: 36 + 12 + 3, minus 4, minus 0."
         }
       ]
     }

@@ -395,6 +395,45 @@
       color: #854d0e;
       border: 2px solid #fde047;
       box-shadow: 0 6px 14px rgba(234, 179, 8, 0.18);
+      transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-hint-cost {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      color: #be123c;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .btn-hint.confirming {
+      background: linear-gradient(95deg, #f59e0b 0%, #e11d48 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.34);
+      animation: hintConfirmPulse 0.9s ease-in-out infinite;
+    }
+    .btn-hint.confirming .btn-hint-cost {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+    }
+    .btn-hint.locked {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
+      box-shadow: none;
+    }
+    .btn-hint.shake {
+      animation: inputShake 0.45s ease;
+    }
+    @keyframes hintConfirmPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
     }
 
     .btn-back {
@@ -503,6 +542,35 @@
       border-radius: 999px;
       border: 2px solid #fecdd3;
       flex-shrink: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hearts-bar.cost-flash {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.35);
+    }
+    .floating-heart-cost {
+      position: fixed;
+      z-index: 96;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2.5px solid #e11d48;
+      color: #e11d48;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+      transform: translate(-50%, -50%);
+      animation: floatHeartCost 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes floatHeartCost {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.75); }
+      18% { opacity: 1; transform: translate(-50%, -55%) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -155%) scale(0.95); }
     }
     .heart-slot {
       display: inline-flex;
@@ -558,11 +626,12 @@
     .question-text {
       margin: 0;
       font-family: "Fredoka", sans-serif;
-      font-size: 1.18rem;
+      font-size: clamp(1.02rem, 3.8vw, 1.16rem);
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.42;
       color: var(--ink);
       flex: 1;
+      white-space: pre-line;
     }
 
     .speak-btn {
@@ -707,17 +776,52 @@
       gap: 10px;
     }
     .hint-box {
+      position: relative;
+      overflow: hidden;
       display: none;
-      background: #fffbeb;
-      border: 2px dashed #f59e0b;
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2.5px dashed #f59e0b;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       color: #78350f;
       font-weight: 700;
       font-size: 0.98rem;
-      line-height: 1.4;
+      line-height: 1.45;
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.18);
     }
-    .hint-box.open { display: block; }
+    .hint-box-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 6px;
+    }
+    .hint-box.open {
+      display: block;
+    }
+    .hint-box.just-revealed {
+      animation: hintMagicReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hint-box.just-revealed::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.78) 50%, transparent 80%);
+      transform: translateX(-120%);
+      animation: hintShimmer 0.95s ease-out 0.1s forwards;
+      pointer-events: none;
+    }
+    @keyframes hintMagicReveal {
+      0% { opacity: 0; transform: scale(0.88) translateY(-8px); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+      60% { opacity: 1; transform: scale(1.03) translateY(0); box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes hintShimmer {
+      to { transform: translateX(130%); }
+    }
 
     /* Sieges-Ansicht mit Zahlenschloss-Rubbellos */
     .victory-card {
@@ -1192,9 +1296,13 @@
         <div class="hint-area" id="hint-area">
           <button type="button" class="btn btn-hint btn-full" id="btn-toggle-hint">
             <span id="hint-icon"></span>
-            <span>Hinweis anzeigen</span>
+            <span id="hint-btn-label">Hinweis anzeigen</span>
+            <span class="btn-hint-cost" id="hint-cost-badge"></span>
           </button>
-          <div class="hint-box" id="hint-box"></div>
+          <div class="hint-box" id="hint-box">
+            <div class="hint-box-header" id="hint-box-header"></div>
+            <div id="hint-box-text"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1507,6 +1615,8 @@
     let toastTimer = null;
     let peekTimer = null;
     let sprintTimer = null;
+    let hintConfirmPending = false;
+    let hintConfirmTimer = null;
 
     function loadProgress() {
       try {
@@ -1543,6 +1653,7 @@
           hearts: MAX_HEARTS,
           completed: false,
           scratched: false,
+          hintUnlockedFor: -1,
           drawnIndices: drawnIndices
         };
         saveProgress(store);
@@ -1554,6 +1665,7 @@
         hearts: typeof base.hearts === "number" ? base.hearts : MAX_HEARTS,
         completed: Boolean(base.completed),
         scratched: Boolean(base.scratched),
+        hintUnlockedFor: typeof base.hintUnlockedFor === "number" ? base.hintUnlockedFor : -1,
         drawnIndices: drawnIndices || []
       };
     }
@@ -1572,6 +1684,7 @@
         hearts: MAX_HEARTS,
         completed: false,
         scratched: false,
+        hintUnlockedFor: -1,
         drawnIndices: freshIndices
       });
     }
@@ -1649,6 +1762,15 @@
         osc.start(now);
         osc.stop(now + 0.35);
       } catch (e) {}
+    }
+
+    function playHintMagicSound() {
+      // Kleiner Herz-Tausch-Ton gefolgt von magischem Glitzer-Arpeggio
+      playTone(310, 0.14, "sawtooth", 0, 0.08);
+      playTone(587.33, 0.14, "sine", 0.12, 0.11);
+      playTone(880.0, 0.16, "sine", 0.21, 0.12);
+      playTone(1174.66, 0.22, "triangle", 0.3, 0.13);
+      playTone(1567.98, 0.32, "sine", 0.4, 0.11);
     }
 
     let lastScratchSound = 0;
@@ -1778,10 +1900,45 @@
           rot: Math.random() * 360,
           vrot: (Math.random() - 0.5) * 12,
           color: colors[i % colors.length],
+          shape: "rect",
           life: 1
         });
       }
 
+      startParticleLoop(canvas, ctx);
+    }
+
+    function launchHintSparkles(originEl) {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const rect = originEl ? originEl.getBoundingClientRect() : null;
+      const originX = rect ? rect.left + rect.width / 2 : canvas.width / 2;
+      const originY = rect ? rect.top + rect.height / 2 : canvas.height * 0.65;
+      const colors = ["#fbbf24", "#fde047", "#f59e0b", "#fb7185", "#ffffff"];
+
+      for (let i = 0; i < 38; i++) {
+        const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.3;
+        const speed = 2.6 + Math.random() * 6.4;
+        confettiParticles.push({
+          x: originX + (Math.random() - 0.5) * 40,
+          y: originY + (Math.random() - 0.5) * 14,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 14,
+          color: colors[i % colors.length],
+          shape: "star",
+          life: 1
+        });
+      }
+
+      startParticleLoop(canvas, ctx);
+    }
+
+    function startParticleLoop(canvas, ctx) {
       if (confettiAnimating) return;
       confettiAnimating = true;
 
@@ -1791,15 +1948,26 @@
         confettiParticles.forEach(function (p) {
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.24;
+          p.vy += p.shape === "star" ? 0.14 : 0.24;
           p.rot += p.vrot;
-          p.life -= 0.011;
+          p.life -= p.shape === "star" ? 0.018 : 0.011;
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate((p.rot * Math.PI) / 180);
           ctx.globalAlpha = Math.max(0, p.life);
           ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          if (p.shape === "star") {
+            const s = p.size;
+            ctx.beginPath();
+            ctx.moveTo(0, -s);
+            ctx.quadraticCurveTo(0, 0, s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, s);
+            ctx.quadraticCurveTo(0, 0, -s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -s);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          }
           ctx.restore();
         });
         if (confettiParticles.length > 0) {
@@ -1810,6 +1978,28 @@
         }
       }
       requestAnimationFrame(step);
+    }
+
+    function spawnFloatingHeartCost() {
+      const heartsBar = document.getElementById("hearts-bar");
+      if (!heartsBar) return;
+      heartsBar.classList.remove("cost-flash");
+      void heartsBar.offsetWidth;
+      heartsBar.classList.add("cost-flash");
+      setTimeout(function () {
+        heartsBar.classList.remove("cost-flash");
+      }, 450);
+
+      const rect = heartsBar.getBoundingClientRect();
+      const badge = document.createElement("div");
+      badge.className = "floating-heart-cost";
+      badge.style.left = (rect.left + rect.width / 2) + "px";
+      badge.style.top = (rect.top + rect.height / 2) + "px";
+      badge.innerHTML = "<span>-1</span>" + ICONS.heartFull(20);
+      document.body.appendChild(badge);
+      setTimeout(function () {
+        if (badge.parentNode) badge.parentNode.removeChild(badge);
+      }, 1200);
     }
 
     function showFeedbackToast(kind, title, msg, imgNames, fallbackFn) {
@@ -1950,6 +2140,54 @@
       return pool[poolIndex] || pool[0];
     }
 
+    function resetHintConfirm() {
+      hintConfirmPending = false;
+      clearTimeout(hintConfirmTimer);
+    }
+
+    function updateHintUI(team, state, riddle, animateReveal) {
+      resetHintConfirm();
+      const hintArea = document.getElementById("hint-area");
+      const hintBtn = document.getElementById("btn-toggle-hint");
+      const hintBtnLabel = document.getElementById("hint-btn-label");
+      const hintCostBadge = document.getElementById("hint-cost-badge");
+      const hintBox = document.getElementById("hint-box");
+      const hintBoxText = document.getElementById("hint-box-text");
+      const hintText = riddle ? (riddle.hinweis || riddle.hint || "") : "";
+
+      hintBtn.classList.remove("confirming", "locked", "shake");
+      hintBox.classList.remove("open", "just-revealed");
+
+      if (!hintText) {
+        hintArea.style.display = "none";
+        return;
+      }
+
+      hintArea.style.display = "flex";
+      hintBoxText.textContent = hintText;
+
+      if (state.hintUnlockedFor === state.solvedIndex) {
+        hintBtn.style.display = "none";
+        hintBox.classList.add("open");
+        if (animateReveal) {
+          void hintBox.offsetWidth;
+          hintBox.classList.add("just-revealed");
+        }
+        return;
+      }
+
+      hintBtn.style.display = "inline-flex";
+      if (state.hearts <= 1) {
+        hintBtn.classList.add("locked");
+        hintBtnLabel.textContent = "Letztes Herz – kein Hinweis möglich";
+        hintCostBadge.style.display = "none";
+      } else {
+        hintBtnLabel.textContent = "Hinweis anzeigen";
+        hintCostBadge.style.display = "inline-flex";
+        hintCostBadge.innerHTML = "<span>-1</span>" + ICONS.heartFull(15);
+      }
+    }
+
     function openRiddleView(team, cancelCurrentSpeech) {
       if (cancelCurrentSpeech !== false) stopSpeech();
       setSpeakButtonState(false);
@@ -2016,16 +2254,7 @@
         answerForm.style.display = "flex";
       }
 
-      const hintArea = document.getElementById("hint-area");
-      const hintBox = document.getElementById("hint-box");
-      const hintText = riddle.hinweis || riddle.hint || "";
-      hintBox.classList.remove("open");
-      if (hintText) {
-        hintArea.style.display = "flex";
-        hintBox.textContent = hintText;
-      } else {
-        hintArea.style.display = "none";
-      }
+      updateHintUI(team, state, riddle, false);
 
       showView("view-riddle");
       schedulePeekMuffel();
@@ -2039,6 +2268,116 @@
       speakText(text, { pitch: 0.72, rate: 0.96 });
     }
 
+    /* Fehlertolerante Antwortprüfung für Freitext (Leerzeichen, Punkte, Umlaute, ausgeschriebene Zahlen) */
+    function normalizeText(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/ä/g, "ae")
+        .replace(/ö/g, "oe")
+        .replace(/ü/g, "ue")
+        .replace(/ß/g, "ss")
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function numberToGermanWord(n) {
+      if (!Number.isInteger(n) || n < 0 || n > 100) return "";
+      const ones = [
+        "null", "eins", "zwei", "drei", "vier", "fuenf", "sechs", "sieben", "acht", "neun",
+        "zehn", "elf", "zwoelf", "dreizehn", "vierzehn", "fuenfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"
+      ];
+      const tens = ["", "", "zwanzig", "dreissig", "vierzig", "fuenfzig", "sechzig", "siebzig", "achtzig", "neunzig", "hundert"];
+      if (n < 20) return ones[n];
+      if (n === 100) return "einhundert";
+      const t = Math.floor(n / 10);
+      const o = n % 10;
+      if (o === 0) return tens[t];
+      return (o === 1 ? "ein" : ones[o]) + "und" + tens[t];
+    }
+
+    function digitWordsToDigits(raw) {
+      const map = {
+        null: "0", eins: "1", ein: "1", zwei: "2", zwo: "2", drei: "3",
+        vier: "4", fuenf: "5", sechs: "6", sieben: "7", acht: "8", neun: "9"
+      };
+      const tokens = String(raw || "")
+        .toLowerCase()
+        .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+      if (!tokens.length) return "";
+      let out = "";
+      for (let i = 0; i < tokens.length; i++) {
+        if (/^\d+$/.test(tokens[i])) {
+          out += tokens[i];
+        } else if (map[tokens[i]] !== undefined) {
+          out += map[tokens[i]];
+        } else {
+          return "";
+        }
+      }
+      return out;
+    }
+
+    function isAnswerCorrect(rawValue, rawCorrect, isMultipleChoice) {
+      const list = Array.isArray(rawCorrect) ? rawCorrect : [rawCorrect];
+      if (isMultipleChoice) {
+        const u = String(rawValue || "").trim().toLowerCase();
+        return list.some(function (a) { return String(a).trim().toLowerCase() === u; });
+      }
+
+      const normUser = normalizeText(rawValue);
+      if (!normUser) return false;
+
+      const acceptedSet = new Set();
+      let hasNumericTarget = false;
+
+      list.forEach(function (a) {
+        const clean = normalizeText(a);
+        if (!clean) return;
+        acceptedSet.add(clean);
+        if (/^\d+$/.test(clean)) {
+          hasNumericTarget = true;
+          const num = parseInt(clean, 10);
+          const word = numberToGermanWord(num);
+          if (word) acceptedSet.add(word);
+          if (num === 100) acceptedSet.add("hundert");
+        }
+      });
+
+      // 1. Direkter Treffer (ignoriert Groß/Klein, Leerzeichen, Punkte, Bindestriche, Umlaute)
+      if (acceptedSet.has(normUser)) return true;
+
+      // 2. Ziffern als Wörter (z. B. "vier sechs drei fünf" -> "4635")
+      const fromDigitWords = digitWordsToDigits(rawValue);
+      if (fromDigitWords && acceptedSet.has(fromDigitWords)) return true;
+
+      // 3. Zahl mit kurzem Begleittext (z. B. "40 Geschenke", "Code: 4 6 3 5", "Antwort 18.")
+      if (hasNumericTarget) {
+        const digitMatches = String(rawValue || "").match(/\d+/g);
+        if (digitMatches) {
+          if (digitMatches.length === 1 && acceptedSet.has(digitMatches[0])) return true;
+          if (digitMatches.every(function (d) { return d.length === 1; }) && acceptedSet.has(digitMatches.join(""))) return true;
+        }
+      }
+
+      // 4. Wortantwort mit kurzem Fülltext (z. B. "Das Wort ist kalt.")
+      const userTokens = String(rawValue || "")
+        .toLowerCase()
+        .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+      const fillerWords = {
+        das: 1, der: 1, die: 1, wort: 1, antwort: 1, loesung: 1, ergebnis: 1,
+        code: 1, zahl: 1, ist: 1, lautet: 1, es: 1, sind: 1, stueck: 1,
+        geschenke: 1, kugeln: 1, schmuckstuecke: 1
+      };
+      const meaningful = userTokens.filter(function (t) { return !fillerWords[t]; });
+      if (meaningful.length === 1 && acceptedSet.has(meaningful[0])) return true;
+
+      return false;
+    }
+
     function evaluateAnswer(rawValue, clickedMcBtn) {
       if (isCheckingAnswer) return;
       const team = CONFIG.teams.find(function (t) { return t.id === currentTeamId; });
@@ -2048,14 +2387,11 @@
       const riddle = getCurrentRiddle(team, state);
       if (!riddle) return;
 
-      const userVal = String(rawValue || "").trim().toLowerCase();
-      if (!userVal) return;
+      if (!String(rawValue || "").trim()) return;
 
       const rawCorrect = riddle.richtigeAntwort !== undefined ? riddle.richtigeAntwort : riddle.answers;
-      const accepted = (Array.isArray(rawCorrect) ? rawCorrect : [rawCorrect])
-        .map(function (a) { return String(a).trim().toLowerCase(); });
 
-      if (accepted.includes(userVal)) {
+      if (isAnswerCorrect(rawValue, rawCorrect, Boolean(clickedMcBtn))) {
         isCheckingAnswer = true;
         if (clickedMcBtn) clickedMcBtn.classList.add("mc-correct");
 
@@ -2078,7 +2414,7 @@
           }, 950);
         } else {
           speakText(praise, { pitch: 1.22, rate: 1.04 });
-          updateTeamState(team.id, { solvedIndex: nextIdx });
+          updateTeamState(team.id, { solvedIndex: nextIdx, hintUnlockedFor: -1 });
           setTimeout(function () {
             isCheckingAnswer = false;
             openRiddleView(team, false);
@@ -2103,6 +2439,7 @@
         if (newHearts <= 0) {
           openMuffelModal();
         } else {
+          updateHintUI(team, getTeamState(team.id), riddle, false);
           playMuffelBoing();
           triggerMuffelSprint();
           const teases = CONFIG.muffelTeases || FALLBACK_CONFIG.muffelTeases;
@@ -2290,6 +2627,7 @@
       document.getElementById("victory-back-icon").innerHTML = ICONS.back(18);
       document.getElementById("check-icon").innerHTML = ICONS.check(19);
       document.getElementById("hint-icon").innerHTML = ICONS.bulb(19);
+      document.getElementById("hint-box-header").innerHTML = ICONS.bulb(17) + "<span>Freigeschalteter Hinweis</span>";
       document.getElementById("padlock-mini-icon").innerHTML = ICONS.lockMini(18);
       document.getElementById("restart-icon").innerHTML = ICONS.restart(19);
       document.getElementById("btn-speak-question").innerHTML = ICONS.speakerOn(24);
@@ -2345,10 +2683,68 @@
         });
       });
 
-      // Antwort prüfen & Hinweis umschalten
+      // Antwort prüfen & Hinweis gegen 1 Herz freischalten
       document.getElementById("answer-form").addEventListener("submit", handleAnswerSubmit);
       document.getElementById("btn-toggle-hint").addEventListener("click", function () {
-        document.getElementById("hint-box").classList.toggle("open");
+        ensureAudioCtx();
+        const team = CONFIG.teams.find(function (t) { return t.id === currentTeamId; });
+        if (!team) return;
+        const state = getTeamState(team.id);
+        const riddle = getCurrentRiddle(team, state);
+        if (!riddle || state.hintUnlockedFor === state.solvedIndex) return;
+
+        const hintBtn = document.getElementById("btn-toggle-hint");
+        const hintBtnLabel = document.getElementById("hint-btn-label");
+
+        // Schutz für das letzte Herz, damit man durch einen Hinweis nicht sofort verliert
+        if (state.hearts <= 1) {
+          playMuffelBoing();
+          hintBtn.classList.remove("shake");
+          void hintBtn.offsetWidth;
+          hintBtn.classList.add("shake");
+          const warnMsg = "Das ist euer letztes Herz! Dafür gibt es keinen Hinweis mehr – jetzt heißt es gut überlegen!";
+          showFeedbackToast("tease", "Letztes Herz!", warnMsg, ["muffel-gucken", "muffel-lachen"], ICONS.muffelFallback);
+          speakText(warnMsg, { pitch: 0.78, rate: 0.98 });
+          return;
+        }
+
+        // 2-Stufen-Bestätigung gegen versehentliches Tippen am Handy
+        if (!hintConfirmPending) {
+          hintConfirmPending = true;
+          hintBtn.classList.add("confirming");
+          hintBtnLabel.textContent = "Wirklich 1 Herz opfern? Nochmal tippen!";
+          playTone(440, 0.12, "triangle", 0, 0.1);
+          clearTimeout(hintConfirmTimer);
+          hintConfirmTimer = setTimeout(function () {
+            if (hintConfirmPending) {
+              updateHintUI(team, getTeamState(team.id), riddle, false);
+            }
+          }, 4500);
+          return;
+        }
+
+        // 2. Tipp: Herz abziehen, Animationen starten & Hinweis freischalten
+        resetHintConfirm();
+        const newHearts = Math.max(1, state.hearts - 1);
+        updateTeamState(team.id, {
+          hearts: newHearts,
+          hintUnlockedFor: state.solvedIndex
+        });
+
+        renderHearts(newHearts, newHearts);
+        spawnFloatingHeartCost();
+        playHintMagicSound();
+        updateHintUI(team, getTeamState(team.id), riddle, true);
+        launchHintSparkles(document.getElementById("hint-box"));
+
+        const dealLines = [
+          "Hihi, ein Herz für einen Tipp? Abgemacht – hier ist euer Hinweis!",
+          "Ein Herz weniger für euch, ein kleiner Tipp dafür von mir!",
+          "Deal! Ich nehme ein Herz, ihr bekommt den Hinweis!"
+        ];
+        const dealLine = dealLines[Math.floor(Math.random() * dealLines.length)];
+        showFeedbackToast("tease", "Hinweis-Deal", dealLine, ["muffel-gucken", "muffel-lachen"], ICONS.muffelFallback);
+        speakText(dealLine, { pitch: 0.76, rate: 0.98 });
       });
 
       // Button "Von vorne starten" im Muffel-Lachen-Overlay
