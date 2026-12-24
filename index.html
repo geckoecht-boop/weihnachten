@@ -1193,13 +1193,13 @@
     </div>
   </div>
 
-  <!-- Muffel-Lachen-Overlay bei 0 Herzen (3. Fehlversuch) -->
+  <!-- Muffel-Lachen-Overlay bei 0 Herzen (4. Fehlversuch) -->
   <div class="modal-overlay" id="muffel-modal" role="dialog" aria-modal="true" aria-labelledby="muffel-modal-title">
     <div class="modal-card">
       <div class="modal-muffel-img" id="modal-muffel-img"></div>
-      <h2 class="modal-title" id="muffel-modal-title">Alle 3 Herzen weg!</h2>
+      <h2 class="modal-title" id="muffel-modal-title">Alle 4 Herzen weg!</h2>
       <p class="modal-text" id="muffel-modal-text">
-        Alle 3 Herzen weg! Der Muffel hat gewonnen – ihr müsst nochmal ganz von vorne starten!
+        Alle 4 Herzen weg! Der Muffel hat gewonnen – ihr müsst nochmal ganz von vorne starten!
       </p>
       <button type="button" class="btn btn-primary btn-full" id="btn-restart-team">
         <span id="restart-icon"></span>
@@ -1349,7 +1349,7 @@
     /* ========================================================================
        FALLBACK-KONFIGURATION (wird genutzt, falls config.js nicht vorhanden ist)
        ======================================================================== */
-    const MAX_HEARTS = 3;
+    const MAX_HEARTS = 4;
 
     function createDemoPool(teamLabel) {
       return [
@@ -1606,7 +1606,7 @@
     /* ========================================================================
        STATE & LOCALSTORAGE
        ======================================================================== */
-    const STORAGE_KEY = "weihnachten_2026_progress_v3";
+    const STORAGE_KEY = "weihnachten_2026_progress_v4";
     let audioEnabled = true;
     let audioCtx = null;
     let currentTeamId = null;
@@ -2120,7 +2120,7 @@
     }
 
     /* ========================================================================
-       3 HERZEN RENDERN & RÄTSEL-ANSICHT (FREITEXT & MULTIPLE-CHOICE)
+       4 HERZEN RENDERN & RÄTSEL-ANSICHT (FREITEXT & MULTIPLE-CHOICE)
        ======================================================================== */
     function renderHearts(heartsCount, brokenIndex) {
       const bar = document.getElementById("hearts-bar");
@@ -2264,7 +2264,7 @@
       const modal = document.getElementById("muffel-modal");
       modal.classList.add("open");
       playMuffelBoing();
-      const text = "Alle drei Herzen weg! Der Muffel hat gewonnen! Ihr müsst nochmal ganz von vorne starten!";
+      const text = "Alle vier Herzen weg! Der Muffel hat gewonnen! Ihr müsst nochmal ganz von vorne starten!";
       speakText(text, { pitch: 0.72, rate: 0.96 });
     }
 
